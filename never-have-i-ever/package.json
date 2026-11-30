@@ -1,0 +1,8 @@
+{
+  "name": "esn-never-have-i-ever",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\""
+  }
+}
