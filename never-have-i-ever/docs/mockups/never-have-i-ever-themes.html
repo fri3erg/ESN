@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Never Have I Ever: pick a theme</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ecebe6; color: #222; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header, footer { max-width: 1000px; margin: 0 auto; padding: 26px 18px 6px; }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header p { margin: 0 0 8px; color: #555; line-height: 1.5; }
+  section.theme { max-width: 1000px; margin: 22px auto 8px; padding: 0 18px; }
+  section.theme h2 { margin: 0 0 4px; font-size: 21px; }
+  section.theme > p { margin: 0 0 14px; color: #444; line-height: 1.45; }
+  .row { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }
+  .shot { width: 260px; margin: 0; }
+  .shot figcaption { text-align: center; font-size: 13px; color: #666; margin-top: 8px; }
+  .phone { width: 260px; height: 540px; border-radius: 34px; border: 9px solid #111; overflow: hidden; box-shadow: 0 16px 36px rgba(0,0,0,.25); position: relative; }
+  .scr { height: 100%; display: flex; flex-direction: column; font-size: 13px; position: relative; overflow: hidden; }
+  footer { color: #666; font-size: 14px; padding-bottom: 30px; }
+  .bar { height: 12px; margin: 14px 14px 0; border-radius: 99px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 62%; border-radius: 99px; }
+  .barrow { display: flex; justify-content: space-between; margin: 6px 16px 0; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+  .nhie { text-align: center; font-size: 12px; font-weight: 900; letter-spacing: .2em; margin-top: 22px; }
+  .phrase { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 18px; font-size: 23px; line-height: 1.18; font-weight: 800; }
+  .btn { margin: 0 16px 10px; text-align: center; padding: 16px; font-weight: 900; font-size: 20px; letter-spacing: .1em; border-radius: 18px; }
+  .rulesbtn { text-align: center; font-size: 10.5px; font-weight: 800; letter-spacing: .16em; margin-bottom: 14px; }
+  .rules { margin: 14px 14px 0; display: grid; gap: 8px; }
+  .rule { display: flex; gap: 9px; align-items: flex-start; padding: 9px 10px; border-radius: 12px; font-size: 11.5px; line-height: 1.35; font-weight: 600; }
+  .rule b { font-size: 16px; min-width: 16px; }
+  .stamp { margin: 0 auto; text-align: center; }
+
+  /* ---------- A: neon bar ---------- */
+  .A { background: radial-gradient(circle at 50% 0%, #2a1250, #0c0a1f 60%); color: #fff; }
+  .A .bar { background: #241a45; }
+  .A .bar i { background: linear-gradient(90deg, #ff3fa4, #3ff0ff); box-shadow: 0 0 12px #ff3fa4; }
+  .A .barrow { color: #9a8ccc; }
+  .A .nhie { color: #3ff0ff; text-shadow: 0 0 10px #3ff0ff; }
+  .A .phrase { color: #fff; text-shadow: 0 0 18px rgba(255,63,164,.35); }
+  .A .btn { background: #ff3fa4; color: #fff; box-shadow: 0 6px 0 #a3125e, 0 0 26px rgba(255,63,164,.55); }
+  .A .rulesbtn { color: #9a8ccc; }
+  .A h1 { margin: 26px 0 0; text-align: center; font-size: 40px; line-height: .95; font-weight: 900; color: #ff3fa4; text-shadow: 0 0 16px #ff3fa4; font-style: italic; }
+  .A .sub { text-align: center; color: #3ff0ff; font-size: 11px; font-weight: 800; letter-spacing: .25em; margin-top: 8px; }
+  .A .rule { background: rgba(255,255,255,.06); border: 1px solid rgba(63,240,255,.35); }
+  .A .rule b { color: #3ff0ff; }
+  .A.yes { background: radial-gradient(circle at 50% 40%, #39ff88, #0b8f45 70%); }
+  .A.yes .phrase { color: #062b15; text-shadow: none; font-size: 19px; }
+  .A.yes .nhie { color: #062b15; text-shadow: none; }
+  .A.yes .barrow { color: #062b15; }
+  .A.yes .bar { background: rgba(0,0,0,.2); }
+  .A.yes .bar i { background: #062b15; box-shadow: none; }
+  .A .stamp { color: #fff; font-size: 52px; font-weight: 900; font-style: italic; line-height: .9; text-shadow: 0 0 22px #fff, 0 4px 0 #0b6b34; transform: rotate(-7deg); margin-top: 20px; }
+
+  /* ---------- B: Bologna portici ---------- */
+  .B { background: #c4552d; color: #3b1a0c;
+       background-image: radial-gradient(ellipse 22px 30px at 50% 100%, #a8431f 98%, transparent 100%);
+       background-size: 52px 34px; background-repeat: repeat-x; background-position: 0 0; }
+  .B .bar { background: rgba(255,240,215,.35); }
+  .B .bar i { background: #fff3dc; }
+  .B .barrow { color: #ffe6c2; }
+  .B .card { flex: 1; margin: 14px 14px 14px; background: #fff3dc; border-radius: 22px; display: flex; flex-direction: column; box-shadow: 0 6px 0 #8a3417; }
+  .B .nhie { color: #c4552d; margin-top: 20px; }
+  .B .phrase { font-family: Georgia, "Times New Roman", serif; color: #3b1a0c; font-size: 22px; }
+  .B .btn { background: #2f8f4e; color: #fff3dc; box-shadow: 0 6px 0 #1b5c30; margin-bottom: 12px; }
+  .B .rulesbtn { color: #8a3417; margin-bottom: 12px; }
+  .B h1 { margin: 24px 0 0; text-align: center; font: 700 29px/1.05 Georgia, serif; color: #c4552d; }
+  .B .sub { text-align: center; font: italic 12px Georgia, serif; color: #8a3417; margin-top: 6px; }
+  .B .rule { background: #ffe2b8; }
+  .B .rule b { color: #c4552d; font-family: Georgia, serif; }
+  .B.yes { background-color: #2f8f4e; background-image: radial-gradient(ellipse 22px 30px at 50% 100%, #237a3f 98%, transparent 100%); }
+  .B.yes .card { background: #e6f7e4; box-shadow: 0 6px 0 #1b5c30; }
+  .B.yes .nhie { color: #2f8f4e; }
+  .B.yes .phrase { font-size: 17px; color: #1b4a2a; }
+  .B.yes .barrow { color: #e6f7e4; }
+  .B .stamp { border: 4px solid #2f8f4e; color: #2f8f4e; border-radius: 14px; padding: 4px 14px; font: 900 34px Georgia, serif; transform: rotate(-8deg); margin-top: 22px; }
+
+  /* ---------- C: pop comic ---------- */
+  .C { background: #ffd43b; color: #111;
+       background-image: radial-gradient(#f4a700 1.4px, transparent 1.6px); background-size: 9px 9px; }
+  .C .bar { background: #fff; border: 3px solid #111; height: 16px; }
+  .C .bar i { background: #ff4d6d; border-radius: 0; }
+  .C .barrow { color: #111; }
+  .C .bubble { flex: 1; margin: 16px 16px 26px; background: #fff; border: 3px solid #111; border-radius: 26px; display: flex; flex-direction: column; position: relative; box-shadow: 5px 5px 0 #111; }
+  .C .bubble::after { content: ""; position: absolute; bottom: -20px; left: 40px; border: 10px solid transparent; border-top: 12px solid #111; border-left: 12px solid #111; }
+  .C .nhie { color: #ff4d6d; margin-top: 16px; }
+  .C .phrase { font-size: 22px; font-weight: 900; }
+  .C .btn { background: #22c55e; color: #fff; border: 3px solid #111; box-shadow: 0 6px 0 #111; -webkit-text-stroke: 1px #111; font-size: 22px; }
+  .C .rulesbtn { color: #111; }
+  .C h1 { margin: 22px 0 0; text-align: center; font-size: 38px; line-height: .92; font-weight: 900; color: #ff4d6d; -webkit-text-stroke: 1.5px #111; text-shadow: 3px 3px 0 #111; transform: rotate(-3deg); }
+  .C .sub { text-align: center; font-size: 11px; font-weight: 900; letter-spacing: .2em; margin-top: 10px; }
+  .C .rule { background: #fff; border: 2.5px solid #111; box-shadow: 3px 3px 0 #111; }
+  .C .rule b { color: #ff4d6d; }
+  .C.yes { background-color: #22c55e; background-image: radial-gradient(#15a349 1.4px, transparent 1.6px); }
+  .C.yes .bar i { background: #111; }
+  .C.yes .phrase { font-size: 17px; }
+  .C .burst { margin: 14px auto 0; width: 170px; height: 120px; display: grid; place-items: center; background: #fff; border: 3px solid #111;
+              clip-path: polygon(50% 0, 61% 22%, 86% 8%, 78% 34%, 100% 44%, 79% 58%, 92% 84%, 64% 74%, 52% 100%, 40% 76%, 12% 90%, 22% 62%, 0 50%, 20% 36%, 8% 10%, 36% 22%); }
+  .C .burst b { font-size: 30px; font-weight: 900; color: #22c55e; -webkit-text-stroke: 1.5px #111; transform: rotate(-6deg); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🙊 Never Have I Ever: pick a theme</h1>
+  <p>Everyone in the room sees the <b>same sentence</b> on their phone, and it changes for everyone at the same moment every 2 minutes (the bar at the top counts down). If you have done it, tap <b>I HAVE</b>: your screen turns green so the people around you can see it. Then look around for the other green screens and get the story out of them.</p>
+  <p>Each row shows the rules screen, a sentence, and the green screen after tapping I HAVE. Which one do you like: <b>A</b>, <b>B</b> or <b>C</b>?</p>
+</header>
+
+<!-- ================= A ================= -->
+<section class="theme">
+  <h2>A · Neon bar</h2>
+  <p>A dark cocktail bar with pink and cyan neon signs. Tapping I HAVE floods the screen with glowing green, easy to spot across a dark room.</p>
+  <div class="row">
+    <figure class="shot"><div class="phone"><div class="scr A">
+      <h1>NEVER<br>HAVE I<br>EVER</h1><div class="sub">ESN BOLOGNA</div>
+      <div class="rules">
+        <div class="rule"><b>1</b>Everyone sees the same sentence. It changes every 2 minutes.</div>
+        <div class="rule"><b>2</b>Done it? Tap I HAVE: your screen turns green.</div>
+        <div class="rule"><b>3</b>Play it with your group, your friends or anyone around you.</div>
+        <div class="rule"><b>4</b>Spot the other green screens and ask for the story 👀</div>
+      </div>
+      <div style="flex:1"></div>
+      <div class="btn">LET'S PLAY</div>
+    </div></div><figcaption>Start: the rules</figcaption></figure>
+
+    <figure class="shot"><div class="phone"><div class="scr A">
+      <div class="bar"><i></i></div>
+      <div class="barrow"><span>NEXT SENTENCE</span><span>1:14</span></div>
+      <div class="nhie">NEVER HAVE I EVER…</div>
+      <div class="phrase">started walking up to San Luca and regretted it halfway through.</div>
+      <div class="btn">🙋 I HAVE</div>
+      <div class="rulesbtn">RULES</div>
+    </div></div><figcaption>The sentence for everyone</figcaption></figure>
+
+    <figure class="shot"><div class="phone"><div class="scr A yes">
+      <div class="bar"><i></i></div>
+      <div class="barrow"><span>NEXT SENTENCE</span><span>1:09</span></div>
+      <div class="stamp">I HAVE!</div>
+      <div class="nhie">NEVER HAVE I EVER…</div>
+      <div class="phrase">started walking up to San Luca and regretted it halfway through.</div>
+      <div class="rulesbtn" style="color:#062b15">FIND THE OTHER GREEN SCREENS 👀</div>
+    </div></div><figcaption>After I HAVE: green until the next one</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="theme">
+  <h2>B · Portici</h2>
+  <p>Bologna red: terracotta arches along the top, the sentence on a cream card like a menu. I HAVE turns the whole thing green with a rubber stamp.</p>
+  <div class="row">
+    <figure class="shot"><div class="phone"><div class="scr B">
+      <div class="card">
+        <h1>Never Have<br>I Ever</h1><div class="sub">Erasmus edition · ESN Bologna</div>
+        <div class="rules">
+          <div class="rule"><b>1</b>Everyone sees the same sentence. It changes every 2 minutes.</div>
+          <div class="rule"><b>2</b>Done it? Tap I HAVE: your screen turns green.</div>
+          <div class="rule"><b>3</b>Play it with your group, your friends or anyone around you.</div>
+          <div class="rule"><b>4</b>Spot the other green screens and ask for the story 👀</div>
+        </div>
+        <div style="flex:1"></div>
+        <div class="btn">LET'S PLAY</div>
+      </div>
+    </div></div><figcaption>Start: the rules</figcaption></figure>
+
+    <figure class="shot"><div class="phone"><div class="scr B">
+      <div class="bar"><i></i></div>
+      <div class="barrow"><span>NEXT SENTENCE</span><span>1:14</span></div>
+      <div class="card">
+        <div class="nhie">NEVER HAVE I EVER…</div>
+        <div class="phrase">bought mortadella and eaten it straight from the paper while walking down the street.</div>
+        <div class="btn">🙋 I HAVE</div>
+        <div class="rulesbtn">RULES</div>
+      </div>
+    </div></div><figcaption>The sentence for everyone</figcaption></figure>
+
+    <figure class="shot"><div class="phone"><div class="scr B yes">
+      <div class="bar"><i></i></div>
+      <div class="barrow"><span>NEXT SENTENCE</span><span>1:09</span></div>
+      <div class="card">
+        <div class="stamp">✓ I HAVE</div>
+        <div class="nhie">NEVER HAVE I EVER…</div>
+        <div class="phrase">bought mortadella and eaten it straight from the paper while walking down the street.</div>
+        <div class="rulesbtn" style="color:#1b5c30">FIND THE OTHER GREEN SCREENS 👀</div>
+      </div>
+    </div></div><figcaption>After I HAVE: green until the next one</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="theme">
+  <h2>C · Pop comic</h2>
+  <p>Comic book: yellow halftone, thick black outlines, the sentence in a speech bubble. I HAVE explodes into a green "POW" panel.</p>
+  <div class="row">
+    <figure class="shot"><div class="phone"><div class="scr C">
+      <h1>NEVER<br>HAVE I<br>EVER!</h1><div class="sub">ESN BOLOGNA</div>
+      <div class="rules">
+        <div class="rule"><b>1</b>Everyone sees the same sentence. It changes every 2 minutes.</div>
+        <div class="rule"><b>2</b>Done it? Tap I HAVE: your screen turns green.</div>
+        <div class="rule"><b>3</b>Play it with your group, your friends or anyone around you.</div>
+        <div class="rule"><b>4</b>Spot the other green screens and ask for the story 👀</div>
+      </div>
+      <div style="flex:1"></div>
+      <div class="btn" style="margin-bottom:16px">LET'S PLAY</div>
+    </div></div><figcaption>Start: the rules</figcaption></figure>
+
+    <figure class="shot"><div class="phone"><div class="scr C">
+      <div class="bar"><i></i></div>
+      <div class="barrow"><span>NEXT SENTENCE</span><span>1:14</span></div>
+      <div class="bubble">
+        <div class="nhie">NEVER HAVE I EVER…</div>
+        <div class="phrase">broken spaghetti in half in front of an Italian just to watch their reaction.</div>
+      </div>
+      <div class="btn">🙋 I HAVE</div>
+      <div class="rulesbtn">RULES</div>
+    </div></div><figcaption>The sentence for everyone</figcaption></figure>
+
+    <figure class="shot"><div class="phone"><div class="scr C yes">
+      <div class="bar"><i></i></div>
+      <div class="barrow"><span>NEXT SENTENCE</span><span>1:09</span></div>
+      <div class="burst"><b>I HAVE!</b></div>
+      <div class="bubble" style="margin-top:12px">
+        <div class="nhie">NEVER HAVE I EVER…</div>
+        <div class="phrase">broken spaghetti in half in front of an Italian just to watch their reaction.</div>
+      </div>
+      <div class="rulesbtn" style="margin-top:-8px">FIND THE OTHER GREEN SCREENS 👀</div>
+    </div></div><figcaption>After I HAVE: green until the next one</figcaption></figure>
+  </div>
+</section>
+
+<footer>Pick <b>A</b>, <b>B</b> or <b>C</b> (or say which colours to change).</footer>
+</body>
+</html>
