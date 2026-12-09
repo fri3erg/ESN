@@ -20,9 +20,9 @@
     html { -webkit-text-size-adjust: 100%; }
     body { margin: 0; background: var(--night); color: var(--champagne); font: 17px/1.4 var(--sans); overflow-x: hidden; }
     body::before { content: ""; position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 0%, var(--night2), var(--night) 62%); z-index: -2; }
-    /* the red carpet running towards you */
-    body::after { content: ""; position: fixed; left: 50%; bottom: -10px; width: 130%; height: 120px; transform: translateX(-50%) perspective(240px) rotateX(55deg);
-      background: linear-gradient(var(--red-dark), var(--red)); z-index: -1; }
+    /* a soft red glow rising from the bottom, like stage light on a red carpet: no hard edge behind the buttons */
+    body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse 90% 38% at 50% 108%, rgba(195, 23, 46, .55), rgba(142, 16, 32, .18) 55%, transparent 80%); }
     button, input { font: inherit; color: inherit; }
     button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
@@ -79,7 +79,15 @@
     .err { text-align: center; color: #ff8a8a; font-weight: 700; font-size: 15px; min-height: 20px; margin-top: 6px; }
 
     /* sealed: alive, so a screenshot reads as one */
-    .sealed { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding-bottom: 90px; }
+    .sealed { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; padding-bottom: 70px; }
+    .summary { list-style: none; margin: 6px 0 2px; padding: 8px 12px; width: 100%; border: 1px solid rgba(212, 175, 55, .45); border-radius: 14px; background: rgba(11, 10, 8, .7); display: grid; gap: 2px; }
+    .summary li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 4px 0; border-bottom: 1px solid rgba(212, 175, 55, .14); }
+    .summary li:last-child { border-bottom: 0; }
+    .summary .c { font-size: 13px; color: var(--muted); flex: none; max-width: 50%; text-align: left; }
+    .summary .w { font: 400 16px var(--serif); color: #fff; text-align: right; overflow-wrap: anywhere; }
+    .summary .w.skip { font: italic 13px var(--sans); color: rgba(243, 230, 196, .45); }
+    .sealed .stage { font-size: 15px; }
+    .btn.done { background: linear-gradient(180deg, #7be39a, #2f9a55); box-shadow: 0 6px 0 #1b5c30; color: #06210f; }
     .sealed .stat { animation: glow 2.6s ease-in-out infinite; }
     @keyframes glow { 50% { filter: drop-shadow(0 0 30px rgba(244, 215, 126, .9)); transform: translateY(-4px); } }
     .sealed h2 { margin: 6px 0 0; font: 400 clamp(40px, 12vw, 54px)/1 var(--serif); letter-spacing: .06em; color: #e9c873;
@@ -111,7 +119,11 @@
       .field input { font-size: 19px; }
       .ballot { gap: 5px; margin-top: 8px; } .ballot button { min-height: 42px; padding: 6px 10px; }
       .ballot .w { font-size: 16px; }
-      .sealed { padding-bottom: 60px; }
+      .sealed { padding-bottom: 44px; gap: 5px; }
+      .stat.seal { height: 70px; }
+      .sealed h2 { font-size: 34px; }
+      .sealed p { font-size: 15px; line-height: 1.35; }
+      .summary { padding: 4px 10px; margin: 2px 0; } .summary li { padding: 2px 0; } .summary .w { font-size: 14px; } .summary .c { font-size: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -159,9 +171,9 @@
 
     const RULES = `<ol class="rules">
         <li><b class="n">1</b><span>Write your name and surname.</span></li>
-        <li><b class="n">2</b><span>For each award, write who should win: <strong>name AND surname</strong>, so we know which Marco 😉</span></li>
-        <li><b class="n">3</b><span>Don't know anyone for one? Skip it.</span></li>
-        <li><b class="n">4</b><span>You vote <strong>once</strong>. Winners are announced on stage tonight 🏆</span></li>
+        <li><b class="n">2</b><span>For each award, write who should win: <strong>name AND surname</strong></span></li>
+        <li><b class="n">3</b><span>Nobody to vote for in a category? Skip it.</span></li>
+        <li><b class="n">4</b><span>Send your ballot. Winners are announced on stage tonight 🏆</span></li>
       </ol>`;
     const rulesBtn = '<button class="rulesbtn" id="rulesbtn">RULES</button>';
 
@@ -181,7 +193,7 @@
         if (!v) return false;
         if (!A.isFullName(v) && asked !== v) {
           asked = v;
-          nudge.textContent = `Add the surname too, so we know which ${v.split(' ')[0]} 😉 (or tap ${what} again)`;
+          nudge.textContent = `Add the surname too 😉 (or tap ${what} again)`;
           input.closest('.field').classList.remove('shake'); void input.offsetWidth; input.closest('.field').classList.add('shake');
           input.focus();
           return false;
@@ -249,7 +261,7 @@
         <ul class="ballot">${CATEGORIES.map((c, i) => `<li><button data-i="${i}">
           <span class="c">${esc(c.emoji)} ${esc(c.name)}</span>
           <span class="w${state.votes[i] ? '' : ' skip'}">${state.votes[i] ? esc(state.votes[i]) : 'skipped'}</span></button></li>`).join('')}</ul>
-        <div class="once">Tap a line to change it. ${any ? 'You can send only <b>once</b>.' : 'Vote in at least one category to send.'}</div>
+        <div class="once">Tap a line to change it.${any ? '' : ' Vote in at least one category to send.'}</div>
         <div style="flex:1;min-height:10px"></div>
         <div class="err" id="err"></div>
         <button class="btn" id="send"${any ? '' : ' disabled'}>SEND MY VOTE 🏆</button>
@@ -268,7 +280,8 @@
         if (!r.ok) throw new Error(String(r.status));
         const at = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
         state = { ...state, step: 'sent', sentAt: at }; save();
-        render(true);
+        btn.textContent = '✓ SENT IN!'; btn.classList.add('done');
+        setTimeout(() => render(true), reduced ? 0 : 900);
       } catch {
         btn.disabled = false; btn.textContent = 'SEND MY VOTE 🏆';
         $('err').textContent = "Couldn't send it. Check your connection and try again.";
@@ -280,10 +293,14 @@
       app.innerHTML = `<main class="screen">
         <div class="top"><span>THE GALA AWARDS</span>${rulesBtn}</div>
         <div class="sealed">
-          ${statSvg(150)}
+          ${statSvg(104, 'seal')}
           <h2>VOTE CAST</h2>
-          <p>Thank you, <b>${first}</b>.<br>Your ballot is sealed.<br>Winners are announced on stage tonight.</p>
+          <p>✓ Your ballot was sent in.<br>Thank you, <b>${first}</b>!</p>
+          <ul class="summary">${CATEGORIES.map((c, i) => `<li>
+            <span class="c">${esc(c.emoji)} ${esc(c.name)}</span>
+            <span class="w${state.votes[i] ? '' : ' skip'}">${state.votes[i] ? esc(state.votes[i]) : 'skipped'}</span></li>`).join('')}</ul>
           <div class="at">SENT AT ${esc(state.sentAt)}</div>
+          <p class="stage">Winners are announced on stage tonight 🏆</p>
         </div>
       </main>`;
       $('rulesbtn').onclick = showRules;
