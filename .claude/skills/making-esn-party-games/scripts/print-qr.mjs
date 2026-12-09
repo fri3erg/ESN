@@ -3,6 +3,9 @@
 // {
 //   "url": "https://esn-taboo.vercel.app", "outDir": "D:/git/ESN_Stuff/taboo/print", "slug": "taboo",
 //   (optional "titleSize": "21mm" for a long title; default 28mm)
+//   (optional "credit": poster corner text; default "Developed by Elia Friberg")
+//   "logo": "D:/.../esn-bologna.svg", "logoBw": "D:/.../esn-bologna-black.svg",   official ESN files (svg/png), poster only; see vim.md
+//   "fonts": { "title": "D:/.../oswald-latin-700-normal.woff2", "body": "D:/.../lato-latin-700-normal.woff2" },
 //   "kicker": "ESN BOLOGNA · TANDEM NIGHT", "title": "TABOO", "subtitle": "NIGHT",
 //   "tagline": "Describe the word. Don't say the forbidden ones! 🤐", "scan": "SCAN TO PLAY",
 //   "steps": ["Scan and read the rules", "Describe, your friends guess", "Guess 5 in 2 minutes, win a prize 🎁"],
@@ -18,7 +21,14 @@ mkdirSync(cfg.outDir, { recursive: true });
 const host = cfg.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 const qr = await QRCode.toString(cfg.url, { type: 'svg', errorCorrectionLevel: 'H', margin: 0, color: { dark: '#0a0a0a', light: '#ffffff' } });
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const SANS = `system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`;
+const MIME = { svg: 'image/svg+xml', png: 'image/png', woff2: 'font/woff2', ttf: 'font/ttf', otf: 'font/otf' };
+const dataUri = f => `data:${MIME[f.split('.').pop().toLowerCase()]};base64,${readFileSync(f).toString('base64')}`;
+const FACES = Object.entries(cfg.fonts || {}).map(([k, f]) => `@font-face { font-family: "esn-${k}"; src: url(${dataUri(f)}); font-weight: 100 900; }`).join('\n');
+const TITLE = `"esn-title", system-ui, "Segoe UI", Arial, sans-serif`;
+const credit = cfg.credit ?? 'Developed by Elia Friberg';
+if (!cfg.logo || !cfg.fonts) console.warn('WARNING: no', [!cfg.logo && 'logo', !cfg.fonts && 'fonts'].filter(Boolean).join(' / '), 'in the config: the print does not follow the ESN VIM yet');
+const logoImg = bw => { const f = bw ? cfg.logoBw || cfg.logo : cfg.logo; return f ? `<img class="logo" src="${dataUri(f)}" alt="ESN Bologna">` : ''; };
+const SANS = `"esn-body", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`;
 const MONO = `ui-monospace, Consolas, "Courier New", monospace`;
 const pal = bw => bw
   ? { bg: '#ffffff', text: '#0a0a0a', band: '#0a0a0a', bandText: '#ffffff', bandShadow: '#0a0a0a', card: '#ffffff', ink: '#0a0a0a', accent: '#0a0a0a' }
@@ -26,12 +36,15 @@ const pal = bw => bw
 
 function poster(bw) {
   const C = pal(bw);
-  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${FACES}
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; } html, body { margin: 0; }
   body { width: 210mm; height: 297mm; background: ${C.bg}; color: ${C.text}; font-family: ${SANS}; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page { height: 297mm; padding: 14mm 15mm 13mm; display: flex; flex-direction: column; align-items: center; text-align: center; ${bw ? 'border: 2.5mm solid #0a0a0a;' : ''} }
+  .page { position: relative; height: 297mm; padding: 14mm 15mm 13mm; display: flex; flex-direction: column; align-items: center; text-align: center; ${bw ? 'border: 2.5mm solid #0a0a0a;' : ''} }
+  .logo { height: 17mm; margin: 0 0 6mm; }
+  .credit { position: absolute; right: 7mm; bottom: 4.5mm; margin: 0; font-size: 2.4mm; opacity: .45; }
   .kick { font: 800 5mm ${MONO}; letter-spacing: .22em; margin: 0; }
+  .t, .n { font-family: ${TITLE}; }
   .t { display: inline-block; background: ${C.band}; color: ${C.bandText}; font-size: ${cfg.titleSize || "28mm"}; font-weight: 900; line-height: 1; padding: 2mm 8mm 4mm; border-radius: 7mm; transform: rotate(-2deg); box-shadow: 0 2.5mm 0 ${C.bandShadow}; margin: 7mm 0 0; }
   .n { font-size: 14mm; font-weight: 900; letter-spacing: .12em; margin: 4mm 0 2mm; }
   .tag { font-size: 6.4mm; font-weight: 800; margin: 0 0 6mm; }
@@ -44,6 +57,7 @@ function poster(bw) {
   .num { width: 11mm; height: 11mm; border-radius: 3mm; background: ${C.band}; color: ${C.bandText}; display: grid; place-items: center; font: 900 6mm ${SANS}; }
   .step span { font-size: 5.2mm; font-weight: 800; line-height: 1.2; }
   </style></head><body><div class="page">
+    ${logoImg(bw)}
     <p class="kick">${esc(cfg.kicker)}</p>
     <div class="t">${esc(cfg.title)}</div>
     ${cfg.subtitle ? `<div class="n">${esc(cfg.subtitle)}</div>` : '<div style="height:6mm"></div>'}
@@ -52,6 +66,7 @@ function poster(bw) {
     <div class="qr">${qr}</div>
     <p class="url">${esc(host)}</p>
     <div class="steps">${cfg.steps.map((s, i) => `<div class="step"><div class="num">${i + 1}</div><span>${esc(s)}</span></div>`).join('')}</div>
+    ${credit ? `<p class="credit">${esc(credit)}</p>` : ''}
   </div></body></html>`;
 }
 
@@ -59,7 +74,7 @@ function cards(bw) {
   const C = pal(bw);
   const card = `<div class="card"><p class="kick">ESN BOLOGNA</p><div class="t">${esc(cfg.title)}</div><div class="qr">${qr}</div>
     <p class="scan">${esc(cfg.scan)}</p><p class="url">${esc(host)}</p></div>`;
-  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${FACES}
     @page { size: A4; margin: 0; }
     * { box-sizing: border-box; } html, body { margin: 0; }
     body { width: 210mm; height: 297mm; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -70,7 +85,7 @@ function cards(bw) {
     .card:nth-child(4n) { border-right: 0; }
     .card:nth-last-child(-n+4) { border-bottom: 0; }
     .kick { margin: 0; font: 800 2.1mm ${MONO}; letter-spacing: .18em; }
-    .t { background: ${C.band}; color: ${C.bandText}; font: 900 4.6mm/1 ${SANS}; padding: .6mm 2.4mm 1mm; border-radius: 1.6mm; transform: rotate(-2deg); margin: .8mm 0 1.4mm; max-width: 44mm; }
+    .t { background: ${C.band}; color: ${C.bandText}; font: 900 4.6mm/1 ${TITLE}; padding: .6mm 2.4mm 1mm; border-radius: 1.6mm; transform: rotate(-2deg); margin: .8mm 0 1.4mm; max-width: 44mm; }
     .qr { width: 35mm; height: 35mm; background: #fff; padding: 1.8mm; border: .6mm solid ${C.band}; border-radius: 2mm; }
     .qr svg { width: 100%; height: 100%; display: block; }
     .scan { margin: 1.3mm 0 .4mm; font: 900 2.6mm ${SANS}; letter-spacing: .05em; color: ${C.accent}; }
