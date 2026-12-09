@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noai, noimageai">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Gala Awards</title>
+  <meta name="description" content="Vote for who should win each award tonight. Name and surname, one ballot each.">
+  <meta name="theme-color" content="#0b0a08">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 110'%3E%3Crect x='-35' width='110' height='110' fill='%230b0a08'/%3E%3Ccircle cx='20' cy='12' r='8' fill='%23d4af37'/%3E%3Cpath d='M12 22 Q20 18 28 22 L26 80 L14 80 Z' fill='%23d4af37'/%3E%3Crect x='6' y='84' width='28' height='20' rx='2' fill='%23d4af37'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --night: #0b0a08; --night2: #2b2414; --gold: #d4af37; --gold-hi: #f4d77e; --gold-lo: #b8902c; --gold-dark: #6e5413;
+      --champagne: #f3e6c4; --muted: #bfae84; --red: #c3172e; --red-dark: #8e1020;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --serif: Didot, "Bodoni MT", "Bodoni 72", Georgia, "Times New Roman", serif;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--night); color: var(--champagne); font: 17px/1.4 var(--sans); overflow-x: hidden; }
+    body::before { content: ""; position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 0%, var(--night2), var(--night) 62%); z-index: -2; }
+    /* the red carpet running towards you */
+    body::after { content: ""; position: fixed; left: 50%; bottom: -10px; width: 130%; height: 120px; transform: translateX(-50%) perspective(240px) rotateX(55deg);
+      background: linear-gradient(var(--red-dark), var(--red)); z-index: -1; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+    .screen { max-width: 460px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; padding: 14px 18px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+    .serif { font-family: var(--serif); }
+    .kick { text-align: center; font-size: 12px; letter-spacing: .34em; font-weight: 800; color: var(--gold); margin: 6px 0 0; }
+    h1 { margin: 6px 0 0; text-align: center; font: 400 clamp(40px, 12vw, 56px)/.95 var(--serif); letter-spacing: .06em; color: #e9c873; text-shadow: 0 0 22px rgba(212, 175, 55, .45); }
+    .stat { display: block; margin: 0 auto; filter: drop-shadow(0 0 14px rgba(212, 175, 55, .45)); }
+
+    .top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-size: 12px; font-weight: 800; letter-spacing: .18em; color: var(--muted); }
+    .rulesbtn { border: 1px solid rgba(212, 175, 55, .6); background: transparent; border-radius: 999px; min-height: 40px; padding: 4px 14px; font-size: 12px; font-weight: 800; letter-spacing: .18em; color: var(--gold); }
+    .dots { display: flex; gap: 6px; justify-content: center; margin-top: 4px; }
+    .dots i { width: 30px; height: 4px; border-radius: 2px; background: rgba(212, 175, 55, .22); }
+    .dots i.on { background: var(--gold); }
+
+    .rules { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 9px; }
+    .rules li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.35; background: rgba(255, 255, 255, .045); border: 1px solid rgba(212, 175, 55, .28); border-radius: 12px; padding: 10px 12px; }
+    .rules b.n { flex: none; font: 400 22px/1 var(--serif); color: var(--gold); min-width: 14px; }
+    .rules strong { color: #fff; }
+
+    .field { display: block; border: 1.5px solid var(--gold); border-radius: 12px; background: rgba(11, 10, 8, .75); padding: 9px 14px 10px; }
+    .field span { display: block; font-size: 11px; letter-spacing: .22em; font-weight: 800; color: var(--gold); }
+    .field input { width: 100%; border: 0; outline: 0; background: transparent; font-size: 21px; padding: 2px 0 0; color: #fff; }
+    .field input::placeholder { color: rgba(243, 230, 196, .38); font-style: italic; }
+    .field:focus-within { box-shadow: 0 0 0 3px rgba(212, 175, 55, .3); }
+    .nudge { min-height: 22px; margin: 8px 2px 0; font-size: 15px; color: var(--gold-hi); text-align: center; }
+    .nudge:empty { visibility: hidden; }
+    .shake { animation: shake .4s; }
+    @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+
+    .btn { display: block; width: 100%; min-height: 60px; border: 0; border-radius: 14px; background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo)); color: #1a1406; font-size: 18px; font-weight: 900; letter-spacing: .18em; box-shadow: 0 6px 0 var(--gold-dark), 0 0 26px rgba(212, 175, 55, .25); margin-top: 12px; }
+    .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--gold-dark); }
+    .btn[disabled] { opacity: .6; }
+    .link { display: block; margin: 8px auto 0; border: 0; background: none; min-height: 44px; padding: 8px 14px; font-size: 13px; font-weight: 800; letter-spacing: .18em; color: var(--champagne); }
+    .row2 { display: flex; justify-content: space-between; }
+    .row2 .link { margin: 6px 0 0; }
+
+    /* a category */
+    .cat { text-align: center; margin-top: 14px; }
+    .cat small { display: block; font-size: 12px; letter-spacing: .32em; color: var(--red); font-weight: 900; filter: brightness(1.35); }
+    .cat b { display: block; font: 400 clamp(32px, 9.5vw, 42px)/1.1 var(--serif); color: #fff; margin-top: 8px; }
+    .cat .em { display: block; font-size: 40px; margin-top: 8px; }
+    .goes { text-align: center; font: italic 18px var(--serif); color: var(--muted); margin-top: 6px; }
+    .cat.enter { animation: rise .55s cubic-bezier(.2, .9, .3, 1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+    /* review */
+    .ballot { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 7px; }
+    .ballot button { width: 100%; text-align: left; display: flex; gap: 10px; align-items: baseline; justify-content: space-between; border: 1px solid rgba(212, 175, 55, .3); background: rgba(11, 10, 8, .6); border-radius: 12px; padding: 9px 12px; min-height: 48px; }
+    .ballot .c { font-size: 13px; color: var(--muted); letter-spacing: .04em; flex: none; max-width: 48%; }
+    .ballot .w { font: 400 18px var(--serif); color: #fff; text-align: right; overflow-wrap: anywhere; }
+    .ballot .w.skip { font: italic 15px var(--sans); color: rgba(243, 230, 196, .45); }
+    .once { text-align: center; font-size: 15px; color: var(--muted); margin-top: 12px; }
+    .err { text-align: center; color: #ff8a8a; font-weight: 700; font-size: 15px; min-height: 20px; margin-top: 6px; }
+
+    /* sealed: alive, so a screenshot reads as one */
+    .sealed { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding-bottom: 90px; }
+    .sealed .stat { animation: glow 2.6s ease-in-out infinite; }
+    @keyframes glow { 50% { filter: drop-shadow(0 0 30px rgba(244, 215, 126, .9)); transform: translateY(-4px); } }
+    .sealed h2 { margin: 6px 0 0; font: 400 clamp(40px, 12vw, 54px)/1 var(--serif); letter-spacing: .06em; color: #e9c873;
+      background: linear-gradient(100deg, #e9c873 40%, #fff8dc 50%, #e9c873 60%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      animation: shine 3.2s ease-in-out infinite; }
+    @keyframes shine { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0 0; } }
+    .sealed p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.5; }
+    .sealed p b { color: #fff; }
+    .sealed .at { font-size: 13px; letter-spacing: .24em; font-weight: 800; color: var(--gold); }
+    .spark { position: fixed; top: -10px; width: 7px; height: 7px; background: var(--gold-hi); border-radius: 50%; pointer-events: none; box-shadow: 0 0 8px var(--gold); animation: fall linear forwards; }
+    @keyframes fall { to { transform: translateY(110vh) translateX(var(--dx)); opacity: .2; } }
+
+    /* rules sheet */
+    .sheet { position: fixed; inset: 0; background: rgba(0, 0, 0, .7); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
+    .sheet > div { width: min(100%, 460px); max-height: 92vh; overflow: auto; background: #15120b; border-top: 2px solid var(--gold); border-radius: 22px 22px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); }
+    .sheet h2 { margin: 0; text-align: center; font: 400 30px var(--serif); color: #e9c873; letter-spacing: .06em; }
+
+    @media (max-height: 700px) {
+      .screen { padding-top: 8px; }
+      h1 { font-size: 36px; }
+      .stat.big { height: 64px; }
+      .rules { margin-top: 10px; gap: 6px; }
+      .rules li { font-size: 14px; padding: 7px 10px; }
+      .rules b.n { font-size: 18px; }
+      .cat { margin-top: 6px; }
+      .cat b { font-size: 30px; } .cat .em { font-size: 30px; margin-top: 2px; }
+      .stat.mid { height: 56px; }
+      .btn { min-height: 54px; margin-top: 8px; }
+      .field input { font-size: 19px; }
+      .ballot { gap: 5px; margin-top: 8px; } .ballot button { min-height: 42px; padding: 6px 10px; }
+      .ballot .w { font-size: 16px; }
+      .sealed { padding-bottom: 60px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .spark { display: none; }
+    }
+  </style>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#8a6a1c"/><stop offset=".45" stop-color="#f6dc8a"/><stop offset=".6" stop-color="#d4af37"/><stop offset="1" stop-color="#7a5c14"/></linearGradient>
+      <symbol id="stat" viewBox="0 0 40 110">
+        <circle cx="20" cy="9" r="6.5" fill="url(#gold)"/>
+        <path d="M13 17 Q20 14 27 17 L26 40 Q25 46 24 52 L23.5 78 L16.5 78 L16 52 Q15 46 14 40 Z" fill="url(#gold)"/>
+        <path d="M13.5 22 L10 36 L14 38 M26.5 22 L30 36 L26 38" stroke="url(#gold)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="12" y="78" width="16" height="5" rx="1" fill="url(#gold)"/>
+        <rect x="8" y="84" width="24" height="10" rx="1.5" fill="#1a1a1a" stroke="url(#gold)" stroke-width="1.5"/>
+        <rect x="5" y="95" width="30" height="13" rx="2" fill="url(#gold)"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div id="app"></div>
+  <script type="module">
+    import { CATEGORIES } from './categories.js';
+    import * as A from './awards.js';
+
+    const N = CATEGORIES.length;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const app = document.getElementById('app');
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const statSvg = (h, cls = '') => `<svg class="stat ${cls}" width="${Math.round(h * 0.36)}" height="${h}" aria-hidden="true"><use href="#stat"/></svg>`;
+
+    function safeStorage() {
+      try { localStorage.setItem('__gala', '1'); localStorage.removeItem('__gala'); return localStorage; }
+      catch { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k) }; }
+    }
+    const store = safeStorage();
+    if (new URLSearchParams(location.search).has('reset')) { store.removeItem(A.KEY); history.replaceState(null, '', location.pathname); }
+    function load() { try { const s = JSON.parse(store.getItem(A.KEY)); return A.isState(s) ? s : null; } catch { return null; } }
+    let state = load() || A.freshState();
+    const save = () => { try { store.setItem(A.KEY, JSON.stringify(state)); } catch {} };
+    const go = step => { state = { ...state, step }; save(); render(true); };
+
+    const RULES = `<ol class="rules">
+        <li><b class="n">1</b><span>Write your name and surname.</span></li>
+        <li><b class="n">2</b><span>For each award, write who should win: <strong>name AND surname</strong>, so we know which Marco 😉</span></li>
+        <li><b class="n">3</b><span>Don't know anyone for one? Skip it.</span></li>
+        <li><b class="n">4</b><span>You vote <strong>once</strong>. Winners are announced on stage tonight 🏆</span></li>
+      </ol>`;
+    const rulesBtn = '<button class="rulesbtn" id="rulesbtn">RULES</button>';
+
+    function showRules() {
+      const el = document.createElement('div');
+      el.className = 'sheet'; el.id = 'sheet';
+      el.innerHTML = `<div><h2>How to vote</h2>${RULES}<button class="btn" id="close">GOT IT</button></div>`;
+      el.onclick = e => { if (e.target === el || e.target.id === 'close') el.remove(); };
+      document.body.appendChild(el);
+    }
+
+    // Name-and-surname nudge: the first tap on a one-word name only asks; a second tap with the same text goes on.
+    function withNudge(input, nudge, what, onOk) {
+      let asked = null;
+      return () => {
+        const v = A.cleanName(input.value);
+        if (!v) return false;
+        if (!A.isFullName(v) && asked !== v) {
+          asked = v;
+          nudge.textContent = `Add the surname too, so we know which ${v.split(' ')[0]} 😉 (or tap ${what} again)`;
+          input.closest('.field').classList.remove('shake'); void input.offsetWidth; input.closest('.field').classList.add('shake');
+          input.focus();
+          return false;
+        }
+        onOk(v);
+        return true;
+      };
+    }
+
+    function startScreen() {
+      app.innerHTML = `<main class="screen">
+        <div class="kick">ESN BOLOGNA PRESENTS</div>
+        ${statSvg(86, 'big')}
+        <h1>THE GALA<br>AWARDS</h1>
+        ${RULES}
+        <div style="flex:1;min-height:14px"></div>
+        <label class="field"><span>YOUR NAME AND SURNAME</span>
+          <input id="name" autocomplete="name" autocapitalize="words" enterkeyhint="go" maxlength="${A.MAX_NAME}" placeholder="e.g. Sofia Lindqvist" value="${esc(state.voter)}"></label>
+        <div class="nudge" id="nudge"></div>
+        <button class="btn" id="start">START VOTING</button>
+      </main>`;
+      const input = $('name');
+      const next = withNudge(input, $('nudge'), 'START', v => { state = { ...state, voter: v }; go(0); });
+      $('start').onclick = () => { if (!A.cleanName(input.value)) { $('nudge').textContent = 'Write your name first ✍️'; input.focus(); return; } next(); };
+      input.onkeydown = e => { if (e.key === 'Enter') $('start').click(); };
+    }
+
+    function categoryScreen(i, animate) {
+      const c = CATEGORIES[i];
+      app.innerHTML = `<main class="screen">
+        <div class="top"><span>AWARD ${i + 1} / ${N}</span>${rulesBtn}</div>
+        <div class="dots">${CATEGORIES.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
+        <div class="cat${animate ? ' enter' : ''}">
+          ${statSvg(78, 'mid')}
+          <small style="margin-top:12px">AND THE AWARD FOR</small>
+          <b>${esc(c.name)}</b><span class="em">${esc(c.emoji)}</span>
+        </div>
+        <div class="goes">goes to…</div>
+        <div style="flex:1;min-height:14px"></div>
+        <label class="field"><span>NAME AND SURNAME</span>
+          <input id="who" autocomplete="off" autocapitalize="words" enterkeyhint="next" maxlength="${A.MAX_NAME}" placeholder="e.g. Marco Rossi" value="${esc(state.votes[i])}"></label>
+        <div class="nudge" id="nudge"></div>
+        <button class="btn" id="next">NEXT →</button>
+        <div class="row2">
+          <button class="link" id="back">← BACK</button>
+          <button class="link" id="skip">SKIP THIS ONE</button>
+        </div>
+      </main>`;
+      const input = $('who');
+      const setVote = v => { const votes = [...state.votes]; votes[i] = v; state = { ...state, votes }; };
+      const after = () => go(i + 1 < N ? i + 1 : 'review');
+      const next = withNudge(input, $('nudge'), 'NEXT', v => { setVote(v); after(); });
+      $('next').onclick = () => { if (!A.cleanName(input.value)) { $('nudge').textContent = 'Write a name, or skip this one'; input.focus(); return; } next(); };
+      $('skip').onclick = () => { setVote(''); after(); };
+      $('back').onclick = () => { setVote(A.cleanName(input.value)); go(i === 0 ? 'start' : i - 1); };
+      input.onkeydown = e => { if (e.key === 'Enter') $('next').click(); };
+      $('rulesbtn').onclick = showRules;
+    }
+
+    function reviewScreen() {
+      const any = state.votes.some(v => v);
+      app.innerHTML = `<main class="screen">
+        <div class="top"><span>YOUR BALLOT</span>${rulesBtn}</div>
+        <div class="cat" style="margin-top:4px"><small>VOTER</small><b style="font-size:26px">${esc(state.voter)}</b></div>
+        <ul class="ballot">${CATEGORIES.map((c, i) => `<li><button data-i="${i}">
+          <span class="c">${esc(c.emoji)} ${esc(c.name)}</span>
+          <span class="w${state.votes[i] ? '' : ' skip'}">${state.votes[i] ? esc(state.votes[i]) : 'skipped'}</span></button></li>`).join('')}</ul>
+        <div class="once">Tap a line to change it. ${any ? 'You can send only <b>once</b>.' : 'Vote in at least one category to send.'}</div>
+        <div style="flex:1;min-height:10px"></div>
+        <div class="err" id="err"></div>
+        <button class="btn" id="send"${any ? '' : ' disabled'}>SEND MY VOTE 🏆</button>
+      </main>`;
+      app.querySelectorAll('.ballot button').forEach(b => { b.onclick = () => go(Number(b.dataset.i)); });
+      $('rulesbtn').onclick = showRules;
+      $('send').onclick = send;
+    }
+
+    async function send() {
+      const btn = $('send');
+      btn.disabled = true; btn.textContent = 'SEALING THE ENVELOPE…'; $('err').textContent = '';
+      try {
+        const r = await fetch('/api/vote', { method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ voter: state.voter, id: state.id, votes: state.votes, at: new Date().toISOString() }) });
+        if (!r.ok) throw new Error(String(r.status));
+        const at = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+        state = { ...state, step: 'sent', sentAt: at }; save();
+        render(true);
+      } catch {
+        btn.disabled = false; btn.textContent = 'SEND MY VOTE 🏆';
+        $('err').textContent = "Couldn't send it. Check your connection and try again.";
+      }
+    }
+
+    function sealedScreen(fresh) {
+      const first = esc(state.voter.split(' ')[0]);
+      app.innerHTML = `<main class="screen">
+        <div class="top"><span>THE GALA AWARDS</span>${rulesBtn}</div>
+        <div class="sealed">
+          ${statSvg(150)}
+          <h2>VOTE CAST</h2>
+          <p>Thank you, <b>${first}</b>.<br>Your ballot is sealed.<br>Winners are announced on stage tonight.</p>
+          <div class="at">SENT AT ${esc(state.sentAt)}</div>
+        </div>
+      </main>`;
+      $('rulesbtn').onclick = showRules;
+      if (!reduced) sparkle(fresh ? 46 : 0);
+    }
+
+    // gold sparks falling: a burst when the vote goes out, then a slow drizzle so the screen never looks frozen
+    let drizzle = null;
+    function sparkle(burst) {
+      const one = () => {
+        const s = document.createElement('i'); s.className = 'spark';
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+        s.style.animationDuration = (2.5 + Math.random() * 3) + 's';
+        document.body.appendChild(s);
+        s.addEventListener('animationend', () => s.remove());
+      };
+      for (let k = 0; k < burst; k++) setTimeout(one, k * 35);
+      clearInterval(drizzle);
+      drizzle = setInterval(one, 700);
+    }
+
+    function render(animate = false) {
+      $('sheet')?.remove();
+      const s = state.step;
+      if (s === 'start') startScreen();
+      else if (s === 'review') reviewScreen();
+      else if (s === 'sent') sealedScreen(animate);
+      else categoryScreen(s, animate);
+      if (s !== 'sent') clearInterval(drizzle);
+      window.scrollTo(0, 0);
+    }
+    render();
+  </script>
+</body>
+</html>

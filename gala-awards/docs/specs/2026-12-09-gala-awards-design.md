@@ -1,0 +1,38 @@
+# Gala Awards: design
+
+Oscars-style vote for the ESN Bologna gala. Six awards with real statuettes; guests vote from their phone, each ballot
+goes to the organiser's Telegram, an agent counts them (docs/counting-agent.md) and the winners are called on stage.
+
+## Flow
+
+1. **Start**: "ESN BOLOGNA PRESENTS", gold statuette, THE GALA AWARDS, the 4 rules (name and surname · for each award
+   write who should win, **name AND surname** · skip the ones you don't know · you vote once, winners announced on stage),
+   then *Your name and surname* + START VOTING.
+2. **One award per screen** (`AWARD 2 / 6`, progress dashes, RULES button): statuette, "AND THE AWARD FOR", the award
+   and its emoji, "goes to…", a *Name and surname* field, NEXT →, ← BACK, SKIP THIS ONE.
+   A one-word name (or "Marco R.") gets a nudge and a shake: "Add the surname too, so we know which Marco 😉 (or tap
+   NEXT again)". A second tap keeps it as written. Same nudge for the voter's own name.
+3. **Your ballot**: the voter and the six lines (skipped ones in grey); tap a line to change it. SEND MY VOTE 🏆
+   (disabled if everything is skipped). "You can send only once."
+4. **Vote cast**: big glowing statuette, VOTE CAST with a moving shine, "Thank you, Sofia", SENT AT HH:MM, gold sparks
+   falling. Stays forever on that phone (no re-votes; `?reset=1` is only for testing).
+
+If sending fails: "Couldn't send it. Check your connection and try again." and nothing is locked.
+
+## Data
+
+The phone keeps `{ v, id, voter, votes[6], step, sentAt }` in localStorage, so a reload resumes where it was.
+`id` is 8 random hex characters made once per phone: it lets the counting agent spot a phone that sent twice.
+`api/vote.js` checks the ballot again and sends one plain-text message (format in `awards.js`, fixed, read by the agent).
+
+Self-votes allowed, blank awards allowed (at least one vote), no closing time.
+
+## Look
+
+Theme A "Red carpet": black night with a warm gold glow at the top, Didot/Bodoni-style serif in gold, a red carpet in
+perspective along the bottom, gold gradient buttons. Gold `#d4af37`, champagne `#f3e6c4`, red `#c3172e`.
+
+## Content
+
+`categories.js`: six placeholders (Best Dressed, Craziest, Best Drinker, Mr / Ms Erasmus, Best Dance Moves, Best Smile)
+until the organiser sends the final names.
