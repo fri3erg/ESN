@@ -108,19 +108,19 @@
     @media (max-height: 700px) {
       .screen { padding-top: 8px; }
       h1 { font-size: 36px; }
-      .stat.big { height: 64px; }
+      .stat.big { height: 84px; width: 30px; }
       .rules { margin-top: 10px; gap: 6px; }
       .rules li { font-size: 14px; padding: 7px 10px; }
       .rules b.n { font-size: 18px; }
       .cat { margin-top: 6px; }
       .cat b { font-size: 30px; } .cat .em { font-size: 30px; margin-top: 2px; }
-      .stat.mid { height: 56px; }
+      .stat.mid { height: 74px; width: 27px; }
       .btn { min-height: 54px; margin-top: 8px; }
       .field input { font-size: 19px; }
       .ballot { gap: 5px; margin-top: 8px; } .ballot button { min-height: 42px; padding: 6px 10px; }
       .ballot .w { font-size: 16px; }
       .sealed { padding-bottom: 44px; gap: 5px; }
-      .stat.seal { height: 70px; }
+      .stat.seal { height: 88px; width: 32px; }
       .sealed h2 { font-size: 34px; }
       .sealed p { font-size: 15px; line-height: 1.35; }
       .summary { padding: 4px 10px; margin: 2px 0; } .summary li { padding: 2px 0; } .summary .w { font-size: 14px; } .summary .c { font-size: 12px; }
@@ -208,7 +208,7 @@
     function startScreen() {
       app.innerHTML = `<main class="screen">
         <div class="kick">ESN BOLOGNA PRESENTS</div>
-        ${statSvg(86, 'big')}
+        ${statSvg(124, 'big')}
         <h1>THE GALA<br>AWARDS</h1>
         ${RULES}
         <div style="flex:1;min-height:14px"></div>
@@ -229,7 +229,7 @@
         <div class="top"><span>AWARD ${i + 1} / ${N}</span>${rulesBtn}</div>
         <div class="dots">${CATEGORIES.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
         <div class="cat${animate ? ' enter' : ''}">
-          ${statSvg(78, 'mid')}
+          ${statSvg(108, 'mid')}
           <small style="margin-top:12px">AND THE AWARD FOR</small>
           <b>${esc(c.name)}</b><span class="em">${esc(c.emoji)}</span>
         </div>
@@ -295,7 +295,7 @@
       app.innerHTML = `<main class="screen">
         <div class="top"><span>THE GALA AWARDS</span>${rulesBtn}</div>
         <div class="sealed">
-          ${statSvg(104, 'seal')}
+          ${statSvg(140, 'seal')}
           <h2>VOTE CAST</h2>
           <p>✓ Your ballot was sent in.<br>Thank you, <b>${first}</b>!</p>
           <ul class="summary">${CATEGORIES.map((c, i) => `<li>
