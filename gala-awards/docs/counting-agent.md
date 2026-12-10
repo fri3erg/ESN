@@ -29,11 +29,11 @@ Voter: Sofia Lindqvist
 Ballot: a1b2c3d4
 Sent: 22:41
 1. Best Dressed: Marco Rossi
-2. Craziest: (skipped)
-3. Life of the Party: Giulia Bianchi
-4. Mr / Ms Erasmus: Sofia Lindqvist
-5. Best Dance Moves: (skipped)
-6. Best Smile: Ana Pérez
+2. Drunkest: (skipped)
+3. Best Italian Vibes: Giulia Bianchi
+4. Best Dance Moves: Sofia Lindqvist
+5. Best Smile: (skipped)
+6. Mr / Ms Erasmus: Ana Pérez
 ```
 
 - `Voter`: the name the guest typed for themselves (asked for name and surname, not always given).

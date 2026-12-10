@@ -33,5 +33,5 @@ rising from the bottom (no hard band behind the buttons), gold gradient buttons.
 
 ## Content
 
-`categories.js`: six placeholders (Best Dressed, Craziest, Life of the Party, Mr / Ms Erasmus, Best Dance Moves, Best Smile)
+`categories.js`: six awards (Best Dressed, Drunkest, Best Italian Vibes, Best Dance Moves, Best Smile, Mr / Ms Erasmus)
 until the organiser sends the final names.

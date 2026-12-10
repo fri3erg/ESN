@@ -46,10 +46,11 @@ export function message(b, time) {
 // What the phone keeps in localStorage; anything else is dropped and the phone starts over.
 // step: 'start' | 0..5 (category) | 'review' | 'sent'
 export function isState(s) {
-  if (!s || s.v !== 1 || typeof s.id !== 'string' || !/^[0-9a-f]{8}$/.test(s.id) || typeof s.voter !== 'string') return false;
+  if (!s || s.v !== 2 || typeof s.id !== 'string' || !/^[0-9a-f]{8}$/.test(s.id) || typeof s.voter !== 'string') return false;
   if (!Array.isArray(s.votes) || s.votes.length !== CATEGORIES.length || !s.votes.every(v => typeof v === 'string')) return false;
   const stepOk = s.step === 'start' || s.step === 'review' || s.step === 'sent' || (Number.isInteger(s.step) && s.step >= 0 && s.step < CATEGORIES.length);
   return stepOk && (s.step !== 'sent' || typeof s.sentAt === 'string');
 }
 
-export const freshState = () => ({ v: 1, id: newId(), voter: '', votes: CATEGORIES.map(() => ''), step: 'start', sentAt: null });
+// v: raise it whenever the awards change order or name, so votes saved on a phone never land under another award
+export const freshState = () => ({ v: 2, id: newId(), voter: '', votes: CATEGORIES.map(() => ''), step: 'start', sentAt: null });

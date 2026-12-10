@@ -18,7 +18,7 @@ test('a ballot becomes one plain-text Telegram message', async () => {
   assert.equal(sent[0].url, 'https://api.telegram.org/bottok/sendMessage');
   assert.equal(sent[0].body.chat_id, '7');
   assert.equal(sent[0].body.parse_mode, undefined);
-  assert.match(sent[0].body.text, /^🏆 GALA AWARDS BALLOT\nVoter: Sofia Lindqvist\nBallot: a1b2c3d4\nSent: 22:41\n1\. Best Dressed: Marco Rossi\n2\. Craziest: \(skipped\)/);
+  assert.match(sent[0].body.text, /^🏆 GALA AWARDS BALLOT\nVoter: Sofia Lindqvist\nBallot: a1b2c3d4\nSent: 22:41\n1\. Best Dressed: Marco Rossi\n2\. Drunkest: \(skipped\)/);
 });
 
 test('bad requests are refused, Telegram problems reported', async () => {

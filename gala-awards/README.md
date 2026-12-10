@@ -30,7 +30,7 @@ Each ballot in Telegram looks like this:
     Ballot: a1b2c3d4
     Sent: 22:41
     1. Best Dressed: Marco Rossi
-    2. Craziest: (skipped)
+    2. Drunkest: (skipped)
     ...
 
 `Ballot` is a random id per phone, so the agent can spot a phone that sent twice.
