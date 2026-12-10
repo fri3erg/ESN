@@ -21,6 +21,13 @@ Each project lives in its own folder and is deployed separately on Vercel.
 | [`tandem-passport/`](tandem-passport/) | Tandem Passport: 6 missions to fill a passport with stickers, finishers sent to Telegram for the draw | Live: https://esn-tandem-passport.vercel.app |
 | [`undercover/`](undercover/) | Undercover: secret targets by post-it number, make them say a word or do an action; eliminations sent to Telegram for the draw | https://esn-undercover.vercel.app |
 
+## ESN look
+
+Every game except the letter follows the [ESN Visual Identity Manual 2023](https://issuu.com/esnint/docs/visual_identity_manual_-_2023):
+each has an `esn/` folder with the official ESN Bologna logo, the fonts and the ESN colours. Those are copies: the originals
+are in [`.claude/skills/making-esn-party-games/assets/`](.claude/skills/making-esn-party-games/assets/), with the rules in
+[`vim.md`](.claude/skills/making-esn-party-games/vim.md). Edit there, then run `scripts/add-brand.mjs` for each game.
+
 ## Deploying a project on Vercel
 
 This repo is a monorepo, so each project needs **its own Vercel project** pointed at its folder:

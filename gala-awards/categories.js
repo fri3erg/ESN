@@ -4,7 +4,7 @@
 export const CATEGORIES = [
   { name: 'Best Dressed', emoji: '👗' },
   { name: 'Craziest', emoji: '🤪' },
-  { name: 'Best Drinker', emoji: '🍸' },
+  { name: 'Life of the Party', emoji: '🎉' },
   { name: 'Mr / Ms Erasmus', emoji: '👑' },
   { name: 'Best Dance Moves', emoji: '💃' },
   { name: 'Best Smile', emoji: '😁' },

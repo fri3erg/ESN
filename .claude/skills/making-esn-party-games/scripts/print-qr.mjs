@@ -4,8 +4,8 @@
 //   "url": "https://esn-taboo.vercel.app", "outDir": "D:/git/ESN_Stuff/taboo/print", "slug": "taboo",
 //   (optional "titleSize": "21mm" for a long title; default 28mm)
 //   (optional "credit": poster corner text; default "Developed by Elia Friberg")
-//   "logo": "D:/.../esn-bologna.svg", "logoBw": "D:/.../esn-bologna-black.svg",   official ESN files (svg/png), poster only; see vim.md
-//   "fonts": { "title": "D:/.../oswald-latin-700-normal.woff2", "body": "D:/.../lato-latin-700-normal.woff2" },
+//   "logo": "<skill>/assets/logos/color-on-dark.svg", "logoBw": "<skill>/assets/logos/black.svg",   poster only; pick the logo that reads on "bg"
+//   "fonts": { "title": "<skill>/assets/fonts/title-700.woff2", "body": "<skill>/assets/fonts/lato-900.woff2" },
 //   "kicker": "ESN BOLOGNA · TANDEM NIGHT", "title": "TABOO", "subtitle": "NIGHT",
 //   "tagline": "Describe the word. Don't say the forbidden ones! 🤐", "scan": "SCAN TO PLAY",
 //   "steps": ["Scan and read the rules", "Describe, your friends guess", "Guess 5 in 2 minutes, win a prize 🎁"],
@@ -41,7 +41,8 @@ function poster(bw) {
   * { box-sizing: border-box; } html, body { margin: 0; }
   body { width: 210mm; height: 297mm; background: ${C.bg}; color: ${C.text}; font-family: ${SANS}; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .page { position: relative; height: 297mm; padding: 14mm 15mm 13mm; display: flex; flex-direction: column; align-items: center; text-align: center; ${bw ? 'border: 2.5mm solid #0a0a0a;' : ''} }
-  .logo { height: 17mm; margin: 0 0 6mm; }
+  .logo { height: 26mm; margin: -5mm 0 3mm; }
+  .strip { position: absolute; top: 0; left: 0; right: 0; height: 4mm; background: linear-gradient(90deg, #2e3192 20%, #ec008c 0 40%, #00aeef 0 60%, #7ac143 0 80%, #f47b20 0); }
   .credit { position: absolute; right: 7mm; bottom: 4.5mm; margin: 0; font-size: 2.4mm; opacity: .45; }
   .kick { font: 800 5mm ${MONO}; letter-spacing: .22em; margin: 0; }
   .t, .n { font-family: ${TITLE}; }
@@ -49,7 +50,7 @@ function poster(bw) {
   .n { font-size: 14mm; font-weight: 900; letter-spacing: .12em; margin: 4mm 0 2mm; }
   .tag { font-size: 6.4mm; font-weight: 800; margin: 0 0 6mm; }
   .scan { font: 900 7mm ${SANS}; letter-spacing: .04em; color: ${C.accent}; margin: 0 0 4mm; }
-  .qr { background: #fff; padding: 6mm; width: 88mm; height: 88mm; border-radius: 6mm; border: 1.6mm solid ${C.band}; }
+  .qr { background: #fff; padding: 6mm; width: 84mm; height: 84mm; border-radius: 6mm; border: 1.6mm solid ${C.band}; }
   .qr svg { width: 100%; height: 100%; display: block; }
   .url { font: 800 4.8mm ${MONO}; margin: 4mm 0 0; }
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; width: 100%; margin-top: auto; }
@@ -57,6 +58,7 @@ function poster(bw) {
   .num { width: 11mm; height: 11mm; border-radius: 3mm; background: ${C.band}; color: ${C.bandText}; display: grid; place-items: center; font: 900 6mm ${SANS}; }
   .step span { font-size: 5.2mm; font-weight: 800; line-height: 1.2; }
   </style></head><body><div class="page">
+    ${bw ? '' : '<div class="strip"></div>'}
     ${logoImg(bw)}
     <p class="kick">${esc(cfg.kicker)}</p>
     <div class="t">${esc(cfg.title)}</div>

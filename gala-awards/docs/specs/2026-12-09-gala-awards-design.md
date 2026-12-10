@@ -5,7 +5,7 @@ goes to the organiser's Telegram, an agent counts them (docs/counting-agent.md) 
 
 ## Flow
 
-1. **Start**: "ESN BOLOGNA PRESENTS", gold statuette, THE GALA AWARDS, the 4 rules (name and surname · for each award
+1. **Start**: official ESN Bologna logo, gold statuette, THE GALA AWARDS, the 4 rules (name and surname · for each award
    write who should win, **name AND surname** · nobody to vote for in a category? skip it · send your ballot, winners announced on stage),
    then *Your name and surname* + START VOTING.
 2. **One award per screen** (`AWARD 2 / 6`, progress dashes, RULES button): statuette, "AND THE AWARD FOR", the award
@@ -33,5 +33,5 @@ rising from the bottom (no hard band behind the buttons), gold gradient buttons.
 
 ## Content
 
-`categories.js`: six placeholders (Best Dressed, Craziest, Best Drinker, Mr / Ms Erasmus, Best Dance Moves, Best Smile)
+`categories.js`: six placeholders (Best Dressed, Craziest, Life of the Party, Mr / Ms Erasmus, Best Dance Moves, Best Smile)
 until the organiser sends the final names.

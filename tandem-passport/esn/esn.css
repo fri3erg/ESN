@@ -1,0 +1,22 @@
+/* ESN brand kit, shared by every game. Don't edit the copies inside the games: edit this file in the skill's assets/
+   and run scripts/add-brand.mjs again. Rules behind it: vim.md (ESN Visual Identity Manual 2023). */
+@font-face { font-family: "ESN Title"; src: url(title-700.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Lato; src: url(lato-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Lato; src: url(lato-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Lato; src: url(lato-900.woff2) format("woff2"); font-weight: 900; font-display: swap; }
+:root {
+  --esn-cyan: #00aeef; --esn-magenta: #ec008c; --esn-green: #7ac143; --esn-orange: #f47b20; --esn-blue: #2e3192;
+  --font-title: "ESN Title", "Arial Narrow", system-ui, sans-serif;
+  --font-body: Lato, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --logo-w: 136px;
+}
+/* the five ESN colours along the top edge, as on the manual's own pages */
+html::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; z-index: 9; pointer-events: none;
+  background: linear-gradient(90deg, var(--esn-blue) 20%, var(--esn-magenta) 0 40%, var(--esn-cyan) 0 60%, var(--esn-green) 0 80%, var(--esn-orange) 0); }
+/* The official file already contains its safe zone, so nothing may overlap the img box. Never add a shadow, filter or
+   rotation here. The negative margin only lines the star up with the text below (the page padding is wider than it). */
+.esnlogo { display: block; flex: none; width: var(--logo-w); height: auto; margin-left: calc(var(--logo-w) * -.055); }
+.esnlogo.mid { margin-left: auto; margin-right: auto; }
+.esnhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.credit { margin: 12px 0 0; text-align: right; font: 400 10px/1 var(--font-body); letter-spacing: .04em; color: inherit; opacity: .45; }
+@media (max-height: 700px) { :root { --logo-w: 120px; } .credit { margin-top: 10px; } }

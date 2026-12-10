@@ -42,7 +42,7 @@ Ballot: a1b2c3d4
 Sent: 22:41
 1. Best Dressed: Marco Rossi
 2. Craziest: (skipped)
-3. Best Drinker: Giulia Bianchi
+3. Life of the Party: Giulia Bianchi
 4. Mr / Ms Erasmus: Sofia Lindqvist
 5. Best Dance Moves: (skipped)
 6. Best Smile: Ana Pérez`);

@@ -21,13 +21,13 @@ export const MISSIONS = [
     fields: [{ key: 'country', label: 'THE COUNTRY', required: true }, { key: 'tip', label: 'THEIR TIP (OPTIONAL)' }],
   },
   {
-    id: 'culture', emoji: '🎉', title: 'Culture Swap', stamp: 'CULTURE SWAP', ink: '#ff006e',
+    id: 'culture', emoji: '🎉', title: 'Culture Swap', stamp: 'CULTURE SWAP', ink: '#ec008c',
     text: 'Get someone from another country to tell you about a special holiday or tradition.',
     starter: 'Tell me about a cool holiday from your country.',
     fields: [{ key: 'tradition', label: 'THE HOLIDAY OR TRADITION', required: true }, { key: 'from', label: 'WHERE IT IS FROM (OPTIONAL)' }],
   },
   {
-    id: 'same', emoji: '🤝', title: 'Same Same?', stamp: 'SAME SAME?', ink: '#8338ec',
+    id: 'same', emoji: '🤝', title: 'Same Same?', stamp: 'SAME SAME?', ink: '#2e3192',
     text: 'Find someone who shares an unusual, niche interest or hobby with you.',
     starter: 'What weird topic or hobby are you into?',
     fields: [{ key: 'common', label: 'WHAT YOU HAVE IN COMMON', required: true }, { key: 'who', label: 'THEIR NAME (OPTIONAL)' }],

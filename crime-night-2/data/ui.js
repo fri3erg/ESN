@@ -81,7 +81,7 @@ export const UI = {
     rules_nophone: "Can't use your phone? Find an ESN volunteer.",
     rules_fiction: 'ALL FICTION! No volunteers were harmed.',
     rules_cta: 'SEE MY CLUES →',
-    credit: 'Website by Elia',
+    credit: 'Developed by Elia Friberg',
   },
   it: {
     brand: 'ESN BOLOGNA // FASCICOLO II',
@@ -155,7 +155,7 @@ export const UI = {
     rules_nophone: 'Non puoi usare il telefono? Cerca un volontario ESN.',
     rules_fiction: 'TUTTO INVENTATO! Nessun volontario è stato maltrattato.',
     rules_cta: 'VEDI I MIEI INDIZI →',
-    credit: 'Sito di Elia',
+    credit: 'Sviluppato da Elia Friberg',
   },
   es: {
     brand: 'ESN BOLOGNA // EXPEDIENTE II',
@@ -229,6 +229,6 @@ export const UI = {
     rules_nophone: '¿No puedes usar el móvil? Busca a un voluntario de ESN.',
     rules_fiction: '¡TODO ES FICCIÓN! Ningún voluntario sufrió daños.',
     rules_cta: 'VER MIS PISTAS →',
-    credit: 'Web hecha por Elia',
+    credit: 'Desarrollado por Elia Friberg',
   },
 };

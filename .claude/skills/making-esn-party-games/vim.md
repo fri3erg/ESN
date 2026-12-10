@@ -1,18 +1,21 @@
 # ESN Visual Identity Manual (VIM): what applies to a party game
 
-Condensed from the international VIM, October 2020 edition (full PDF:
-https://drive.google.com/file/d/1Q7XWMzgPLx7xfsl3Z5PHdzgNkPTupAb8/view, linked by ESN Czech Republic). Colour codes are
-from the June 2019 condensed version (https://su.cvut.cz/user/pages/11.logobanka/20.ESN/ESN_VIM_june2019.pdf).
-No separate ESN Italia manual was found online (searched December 2026), and a newer edition may exist on the ESN Wiki
-(members only). If the organiser supplies a newer or Italian one, it wins: update this file.
+Condensed from the international VIM, **2023 edition**: https://issuu.com/esnint/docs/visual_identity_manual_-_2023
+(33 pages; the text isn't in the page source, but each page is an image at
+`https://image.isu.pub/231105112218-fa19194278b14bbd8e49160d4674b882/jpg/page_<1-33>.jpg`). Supplied by the organiser in
+December 2026. No separate ESN Italia manual was found; if the organiser supplies one, it wins: update this file.
 
 ## Required
 
 **Content.** Strictly forbidden in anything made in ESN: nudity, drunkenness, vandalism, racism, any sign of intolerance.
 Check names, jokes, emoji and missions for this, especially drinking ("Best Drinker", "take a shot").
+**Alcohol** (p. 29): nothing may encourage drinking or have alcohol as its main focus. It may appear only as a side detail
+of people having fun together, without excess.
+
+**Language.** British English: colour, centre, organise, programme.
 
 **Logo and star**
-- Use the official files as provided. Never redraw, retype or generate them.
+- Use the official files as provided, in [assets/logos](assets/logos). Never redraw, retype or generate them.
 - Use the ESN Bologna logo (section name in the second line of the descriptor). The star is the only part that can be
   used alone. The version without descriptor is for print only, when the descriptor would be illegible.
 - Full colour preferred; otherwise all in one ESN colour, black or white. Don't mix variants.
@@ -33,9 +36,15 @@ Check names, jokes, emoji and missions for this, especially drinking ("Best Drin
 | Orange | `#f47b20` | 0 64 100 0 |
 | Dark Blue | `#2e3192` | 100 100 0 0 |
 
-Black and white are not ESN colours. The palette should be the backbone of the design; two colours are usually enough.
+Black and white are not ESN colours. Other colours are allowed when they suit the situation, ESN ones are "highly recommended". The palette should be the backbone of the design; two colours are usually enough.
 
 **Fonts.** Kelson Sans for titles, Lato for body text. Oswald or Francois One are the accepted stand-ins for Kelson.
+`assets/fonts/title-700.woff2`, which every page uses, is Oswald.
+Kelson itself is in `assets/kelson/` (all weights, plus `Kelson-Bold.woff2`), on the organiser's computer only: git ignores
+it, because the file says "All rights reserved", this repo is public, and a page that uses it makes it downloadable.
+Use it for print: set `"title"` to `Kelson-Bold.woff2` in the print-qr config and commit the PDF and PNG but not the HTML,
+which embeds the font. For a web page, use it only once the organiser confirms with ESN that web use is allowed.
+The organiser doesn't want it applied to the games made before December 2026.
 Work Sans belongs to the logo descriptor only: don't use it elsewhere.
 
 ## Where a theme has freedom

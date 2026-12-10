@@ -7,7 +7,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
 body {
-  background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--ink); font-family: var(--font-body);
   background-image: radial-gradient(rgba(58,29,16,.07) 1.2px, transparent 1.5px); background-size: 11px 11px;
   -webkit-tap-highlight-color: transparent; overflow-x: hidden;
 }
@@ -31,6 +31,11 @@ h1 em { color: var(--red); display: block; }
 .btn.white:active { box-shadow: 0 1px 0 var(--line); }
 .link { display: block; width: 100%; background: none; border: 0; padding: 16px 6px 4px; font-size: 17px; font-weight: 700; color: var(--mute); text-decoration: underline; text-underline-offset: 3px; }
 .push { margin-top: auto; padding-top: 18px; }
+
+/* start screen: official logo top left, see esn/esn.css */
+.top:has(.esnlogo) { align-items: flex-start; }
+.top:has(.esnlogo) + h1 { margin-top: 8px; }
+.btn, .box h3 { font-family: var(--font-title); letter-spacing: .01em; }
 
 /* overlays */
 .ov { position: fixed; inset: 0; z-index: 20; background: rgba(58,29,16,.55); display: grid; place-items: center; padding: 18px; animation: fade .2s ease-out; }

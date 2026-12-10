@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#f6ecd6">
   <title>Tombola · ESN Bologna</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="esn/esn.css">
   <link rel="stylesheet" href="style.css">
   <style>
     ol.steps { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
@@ -71,7 +72,7 @@ import * as P from './card.js';
 
 const T = {
   it: {
-    rules: 'Regole', title: ['Tombola', 'ESN'], cardTitle: ['La tua', 'cartella'],
+    rules: 'Regole', title: 'Tombola', cardTitle: ['La tua', 'cartella'],
     steps: ['Lo staff urla i numeri.', 'Se il numero è sulla tua cartella, toccalo per segnarlo con una X. Ritocca per toglierla.',
       'Ambo, terno, quaterna, cinquina: 2, 3, 4 o 5 numeri sulla stessa riga. Se sei il primo, urlalo!', 'Tombola: tutta la cartella. Se sei il primo, urla «Tombola!» e mostrala allo staff per vincere un premio 🎁'],
     deal: 'Dammi la cartella', sub: 'Tocca i numeri quando li urlano.', hint: 'Tombola? Mostra la cartella allo staff 🎁',
@@ -81,7 +82,7 @@ const T = {
     same: 'Stessa cartella, togli i segni', fresh: 'Nuova cartella',
   },
   en: {
-    rules: 'Rules', title: ['Tombola', 'ESN'], cardTitle: ['Your', 'card'],
+    rules: 'Rules', title: 'Tombola', cardTitle: ['Your', 'card'],
     steps: ['The staff shout the numbers.', 'If the number is on your card, tap it to cross it out with an X. Tap again to remove it.',
       'Ambo, terno, quaterna, cinquina: 2, 3, 4 or 5 numbers on the same row. If you’re the first, shout it!', 'Tombola: the whole card. If you’re the first, shout “Tombola!” and show it to the staff to win a prize 🎁'],
     deal: 'Get my card', sub: 'Tap the numbers when they’re called.', hint: 'Tombola? Show your card to the staff 🎁',
@@ -91,7 +92,7 @@ const T = {
     same: 'Same card, clear the crosses', fresh: 'New card',
   },
   es: {
-    rules: 'Reglas', title: ['Tombola', 'ESN'], cardTitle: ['Tu', 'cartón'],
+    rules: 'Reglas', title: 'Tombola', cardTitle: ['Tu', 'cartón'],
     steps: ['El staff grita los números.', 'Si el número está en tu cartón, tócalo para tacharlo con una X. Vuelve a tocar para quitarla.',
       'Ambo, terno, quaterna, cinquina: 2, 3, 4 o 5 números en la misma fila. Si eres el primero, ¡grítalo!', 'Tombola: todo el cartón. Si eres el primero, grita «¡Tombola!» y enséñaselo al staff para ganar un premio 🎁'],
     deal: 'Dame mi cartón', sub: 'Toca los números cuando los canten.', hint: '¿Tombola? Enséñale tu cartón al staff 🎁',
@@ -116,7 +117,7 @@ function set(next) { if (next !== s) { s = next; P.save(store, s); } render(); }
 function top(t) {
   const lang = `<button class="pill" data-act="lang" aria-label="Italiano / English / Español">${P.LANGS.map(l => `<i class="${s.lang === l ? 'on' : ''}">${l.toUpperCase()}</i>`).join(' / ')}</button>`;
   const rules = s.phase === 'rules' ? '' : `<button class="pill" data-act="rules">${t.rules}</button>`;
-  return `<div class="top"><span>ESN · TOMBOLA</span><span class="right">${lang}${rules}</span></div>`;
+  return `<div class="top">${s.phase === 'rules' ? '<img class="esnlogo" src="esn/logo.svg" width="144" height="80" alt="ESN Bologna">' : '<span>ESN · TOMBOLA</span>'}<span class="right">${lang}${rules}</span></div>`;
 }
 
 const steps = t => `<ol class="steps">${t.steps.map((x, i) => `<li><b>${i + 1}</b><span>${x}</span></li>`).join('')}</ol>`;
@@ -129,9 +130,9 @@ function cardHtml() {
 
 function screen(t) {
   if (s.phase === 'rules') return `
-    <h1>${t.title[0]} <em>${t.title[1]}</em></h1>
+    <h1>${t.title}</h1>
     ${steps(t)}
-    <div class="push"><button class="btn" data-act="deal">${t.deal}</button></div>`;
+    <div class="push"><button class="btn" data-act="deal">${t.deal}</button></div><p class="credit">Developed by Elia Friberg</p>`;
   const won = s.tombolaAt;
   const head = won
     ? `<div class="won"><h2>Tombola!</h2><div class="prize">${t.show}</div><p class="at">${t.at}<b>${P.formatTime(s.tombolaAt)}</b></p></div>`
@@ -143,7 +144,7 @@ function screen(t) {
 }
 
 function overlayHtml(t) {
-  if (overlay === 'rules') return `<div class="ov" data-act="close"><div class="box"><h1>${t.title[0]} <em>${t.title[1]}</em></h1>${steps(t)}
+  if (overlay === 'rules') return `<div class="ov" data-act="close"><div class="box"><h1>${t.title}</h1>${steps(t)}
     <button class="btn" data-act="close" style="margin-top:18px">${t.close}</button><button class="link" data-act="new">${t.newGame}</button></div></div>`;
   if (overlay === 'new') return `<div class="ov" data-act="close"><div class="box"><h3>${t.newQ}</h3><p>${t.newP}</p>
     <button class="btn" data-act="same">${t.same}</button><button class="btn white" data-act="fresh" style="margin-top:16px">${t.fresh}</button>

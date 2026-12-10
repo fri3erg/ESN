@@ -8,11 +8,12 @@
   <meta name="description" content="Get your side quest, complete it, show a volunteer, get a prize.">
   <meta name="theme-color" content="#07070b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2307070b'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' font-family='Arial' font-weight='900' fill='%23c6ff00'%3E%3F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="esn/esn.css">
   <style>
     :root {
       --bg: #07070b; --card: #14141c; --line: #2a2a40; --text: #ffffff; --muted: #b4b4c8;
-      --lime: #c6ff00; --lime-dark: #6f8f00; --pink: #ff4fae; --cyan: #7ee8f2; --ink: #0a0a0a;
-      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --lime: #c6ff00; --lime-dark: #6f8f00; --pink: var(--esn-magenta); --cyan: var(--esn-cyan); --ink: #0a0a0a;
+      --sans: var(--font-body);
       --mono: ui-monospace, "SF Mono", Consolas, monospace;
       color-scheme: dark;
     }
@@ -87,7 +88,7 @@
     .ach h1 { margin: 0 0 6px; font-size: 34px; font-weight: 900; line-height: 1.05; }
     .ach p { margin: 0; font-size: 20px; font-weight: 800; color: var(--lime); }
     .tlabel { font: 800 13px var(--mono); letter-spacing: .18em; color: var(--cyan); text-align: center; margin: 22px 0 0; }
-    .ctime { font: 800 56px/1.1 var(--mono); text-align: center; margin: 0 0 18px; text-shadow: 0 0 14px rgba(126, 232, 242, .7); }
+    .ctime { font: 800 56px/1.1 var(--mono); text-align: center; margin: 0 0 18px; text-shadow: 0 0 14px rgba(0, 174, 239, .7); }
     .done .qtext { font-size: 19px; }
 
     /* short phones: a bit less title so even the longest quest fits without the box growing */
@@ -107,6 +108,11 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .scanbox .veil, .scanbox .laser { display: none; }
     }
+    .title, .btn, .ach h1, .sheet h2 { font-family: var(--font-title); letter-spacing: 0; }
+    .title { line-height: 1.05; }
+    .welcome .title { font-size: clamp(72px, 24vw, 108px); line-height: 1.02; }
+    .welcome .credit { margin-top: -6px; }
+    @media (max-height: 700px) { .welcome { gap: 12px; padding-top: 14px; } .welcome .title { font-size: 64px; } .rules { gap: 9px; } .rules li { padding: 13px 14px; font-size: 20px; } }
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -149,13 +155,14 @@
 
     function renderWelcome() {
       app.innerHTML = `<main class="screen welcome">
-        <header><p class="kick">ESN · SIDE QUEST</p><h1 class="title">SIDE<br>QUEST</h1></header>
+        <header><img class="esnlogo" src="esn/logo.svg" width="144" height="80" alt="ESN Bologna"><h1 class="title">SIDE<br>QUEST</h1></header>
         <ol class="rules">
           <li><b>1</b>Get your quest.</li>
           <li><b>2</b>Complete it.</li>
           <li><b>3</b>Done? Find a volunteer, show them, get a prize 🎁</li>
         </ol>
         <div class="actions"><button class="btn" id="get">GET MY QUEST ▶</button></div>
+        <p class="credit">Developed by Elia Friberg</p>
       </main>`;
       document.getElementById('get').onclick = () => { state = Q.assign(); persist(); render(); };
     }

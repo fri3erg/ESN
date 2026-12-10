@@ -149,7 +149,8 @@ const VIEWS = {
         <button class="btn-primary" type="submit">${t('id_open')}</button>
       </form>
     </section>
-    <p class="credit">${t('credit')} · ESN Bologna</p>`;
+    <img class="esnlogo mid" src="esn/logo.svg" width="144" height="80" alt="ESN Bologna">
+    <p class="credit">${t('credit')}</p>`;
   },
 
   clues() {
@@ -286,7 +287,7 @@ const VIEWS = {
       <div class="stamp static">${t('rules_fiction')}</div>
       <a class="btn-primary" href="#/clues">${t('rules_cta')}</a>
     </section>
-    <p class="credit">${t('credit')} · ESN Bologna</p>`;
+    <p class="credit">${t('credit')}</p>`;
   },
 };
 

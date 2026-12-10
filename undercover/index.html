@@ -7,13 +7,14 @@
   <meta name="theme-color" content="#031a0c">
   <title>Undercover · ESN Bologna</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%B6%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="esn/esn.css">
   <style>
-    :root { --g: #8dffb0; --g2: #2f9a55; --bg: #031a0c; --hi: #eafff0; --rec: #ff4d4d; --mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace; }
+    :root { --g: var(--esn-green); --g2: #47791f; --bg: #031a0c; --hi: #eafff0; --rec: #ff4d4d; --mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace; }
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; }
     body {
       background: var(--bg); color: var(--g); font-family: var(--mono); -webkit-tap-highlight-color: transparent;
-      background-image: repeating-linear-gradient(0deg, rgba(141,255,176,.05) 0 1px, transparent 1px 3px), radial-gradient(circle at 50% 40%, #0b4a24, var(--bg) 70%);
+      background-image: repeating-linear-gradient(0deg, rgba(122,193,67,.05) 0 1px, transparent 1px 3px), radial-gradient(circle at 50% 40%, #1d4415, var(--bg) 70%);
       background-attachment: fixed;
     }
     body.win { background-color: #062b14; }
@@ -24,9 +25,9 @@
     .rec { opacity: .9; }
     .rec::before { content: "● "; color: var(--rec); animation: blink 1.2s steps(2, start) infinite; }
     @keyframes blink { to { visibility: hidden; } }
-    .hudbtn { background: none; border: 1.5px solid rgba(141,255,176,.6); border-radius: 6px; padding: 7px 10px; font-size: 12px; letter-spacing: .12em; font-weight: 800; }
+    .hudbtn { background: none; border: 1.5px solid rgba(122,193,67,.6); border-radius: 6px; padding: 7px 10px; font-size: 12px; letter-spacing: .12em; font-weight: 800; }
 
-    h1.title { margin: 40px 0 0; font-size: 64px; line-height: .92; font-weight: 900; letter-spacing: .03em; color: var(--g); text-shadow: 0 0 16px rgba(141,255,176,.7); }
+    h1.title { margin: 40px 0 0; font-size: 64px; line-height: .92; font-weight: 900; letter-spacing: .03em; color: var(--g); text-shadow: 0 0 16px rgba(122,193,67,.7); }
     .sub { margin: 12px 0 0; font-size: 13px; letter-spacing: .32em; opacity: .85; }
     .rules { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 14px; }
     .rules li { font-size: 15px; line-height: 1.4; border-left: 3px solid var(--g); padding: 3px 0 3px 11px; color: var(--hi); }
@@ -35,15 +36,15 @@
     .numin { margin: 30px 0 0; display: block; border: 2px solid var(--g); padding: 8px 8px 4px; text-align: center; border-radius: 6px; }
     .numin span { display: block; font-size: 11px; letter-spacing: .26em; opacity: .85; }
     .numin input { width: 100%; background: none; border: 0; outline: 0; color: var(--hi); text-align: center; font: 900 46px var(--mono); caret-color: var(--g); padding: 0; }
-    .numin input::placeholder { color: rgba(141,255,176,.25); }
-    .numin:focus-within { box-shadow: 0 0 18px rgba(141,255,176,.45); }
+    .numin input::placeholder { color: rgba(122,193,67,.25); }
+    .numin:focus-within { box-shadow: 0 0 18px rgba(122,193,67,.45); }
     .err { min-height: 18px; margin: 6px 0 0; font-size: 13px; color: var(--rec); text-align: center; }
 
     .btn { display: block; width: 100%; border: 0; border-radius: 8px; background: var(--g); color: var(--bg); padding: 19px 14px; font-weight: 900; font-size: 19px; letter-spacing: .16em;
-           box-shadow: 0 6px 0 var(--g2), 0 0 22px rgba(141,255,176,.35); transition: transform .08s, box-shadow .08s; }
+           box-shadow: 0 6px 0 var(--g2), 0 0 22px rgba(122,193,67,.35); transition: transform .08s, box-shadow .08s; }
     .btn:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 var(--g2); }
     .btn:disabled { opacity: .35; box-shadow: 0 6px 0 var(--g2); cursor: default; }
-    .btn2 { display: block; width: 100%; margin-top: 12px; background: none; border: 1.5px solid rgba(141,255,176,.6); border-radius: 8px; padding: 14px; font-weight: 800; letter-spacing: .1em; }
+    .btn2 { display: block; width: 100%; margin-top: 12px; background: none; border: 1.5px solid rgba(122,193,67,.6); border-radius: 8px; padding: 14px; font-weight: 800; letter-spacing: .1em; }
     .push { margin-top: auto; padding-top: 26px; }
 
     /* hunting */
@@ -54,10 +55,10 @@
     .lock i:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 4px 4px; --dx: -24px; --dy: 24px; }
     .lock i:nth-child(4) { bottom: 0; right: 0; border-width: 0 4px 4px 0; --dx: 24px; --dy: 24px; }
     @keyframes lockon { from { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
-    .lock b { font-size: 92px; font-weight: 900; color: var(--hi); text-shadow: 0 0 20px rgba(141,255,176,.9); line-height: 1; }
+    .lock b { font-size: 92px; font-weight: 900; color: var(--hi); text-shadow: 0 0 20px rgba(122,193,67,.9); line-height: 1; }
     .lock b::before { content: "#"; font-size: .45em; vertical-align: .9em; color: var(--g); margin-right: 2px; }
     .lock small { position: absolute; bottom: 12px; font-size: 11px; letter-spacing: .28em; }
-    .mis { margin: 34px 0 0; background: rgba(141,255,176,.1); border: 1.5px solid rgba(141,255,176,.55); border-radius: 6px; padding: 13px 15px; }
+    .mis { margin: 34px 0 0; background: rgba(122,193,67,.1); border: 1.5px solid rgba(122,193,67,.55); border-radius: 6px; padding: 13px 15px; }
     .mis small { display: block; font-size: 11.5px; letter-spacing: .24em; opacity: .9; }
     .mis b { display: block; font-size: 29px; line-height: 1.15; color: var(--hi); margin-top: 3px; }
     .mis b.long { font-size: 22px; }
@@ -68,18 +69,18 @@
 
     /* result screens */
     .big { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px; padding: 16px 0; }
-    .ok { font-size: 34px; font-weight: 900; letter-spacing: .1em; border: 4px solid var(--g); padding: 10px 18px; text-shadow: 0 0 14px rgba(141,255,176,.8); line-height: 1.1; }
+    .ok { font-size: 34px; font-weight: 900; letter-spacing: .1em; border: 4px solid var(--g); padding: 10px 18px; text-shadow: 0 0 14px rgba(122,193,67,.8); line-height: 1.1; }
     .ok.red { border-color: var(--rec); color: var(--rec); text-shadow: 0 0 14px rgba(255,77,77,.6); }
     .lbl { font-size: 12px; letter-spacing: .26em; margin-top: 8px; }
-    .count { font-size: 120px; font-weight: 900; line-height: 1; color: var(--g); text-shadow: 0 0 26px rgba(141,255,176,.85); }
+    .count { font-size: 120px; font-weight: 900; line-height: 1; color: var(--g); text-shadow: 0 0 26px rgba(122,193,67,.85); }
     .tick { border: 1.5px dashed var(--g); padding: 7px 14px; font-size: 14px; letter-spacing: .1em; font-weight: 800; }
     .sendst { font-size: 13px; min-height: 18px; opacity: .9; }
     .when { font-size: 13px; opacity: .8; letter-spacing: .14em; }
     .when b { display: block; font-size: 30px; color: var(--hi); letter-spacing: .06em; }
     .kills { list-style: none; padding: 0; margin: 4px 0 0; font-size: 13px; line-height: 1.6; opacity: .9; }
     .win .count { animation: pulse 1.6s ease-in-out infinite; }
-    @keyframes pulse { 50% { text-shadow: 0 0 46px rgba(141,255,176,1); } }
-    .sweep { position: fixed; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 0 45%, rgba(141,255,176,.13) 50%, transparent 55%); background-size: 100% 200%; animation: sweep 3.2s linear infinite; }
+    @keyframes pulse { 50% { text-shadow: 0 0 46px rgba(122,193,67,1); } }
+    .sweep { position: fixed; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 0 45%, rgba(122,193,67,.13) 50%, transparent 55%); background-size: 100% 200%; animation: sweep 3.2s linear infinite; }
     @keyframes sweep { from { background-position: 0 100%; } to { background-position: 0 -100%; } }
 
     /* full-screen flash on an elimination */
@@ -123,6 +124,11 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+    .rules li, .hint, .sheet p { font-family: var(--font-body); }
+    .rules li { font-size: 16.5px; }
+    .hud.start { align-items: flex-start; } .hud .right { display: grid; gap: 6px; justify-items: end; padding-top: 8px; }
+    h1.title { margin-top: 22px; }
+    @media (max-height: 700px) { h1.title { margin-top: 6px; } .rules { margin-top: 12px; gap: 7px; } .rules li { font-size: 14.5px; line-height: 1.3; } .numin { margin-top: 12px; } .push { padding-top: 6px; } }
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -176,7 +182,7 @@
 
     function renderStart() {
       app.innerHTML = `<main class="screen">
-        <div class="hud"><span class="rec">REC</span><span>ESN BOLOGNA</span><span id="clk">${clock()}</span></div>
+        <div class="hud start"><img class="esnlogo" src="esn/logo.svg" width="144" height="80" alt="ESN Bologna"><span class="right"><span class="rec">REC</span><span id="clk">${clock()}</span></span></div>
         <h1 class="title">UNDER<br>COVER</h1>
         <p class="sub">NOBODY IS SAFE</p>
         ${RULES}
@@ -184,6 +190,7 @@
           <input id="num" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" enterkeyhint="go" placeholder="00" aria-label="Your number, 1 to ${G.MAX_NUMBER}"></label>
         <p class="err" id="err" role="alert"></p>
         <div class="push"><button class="btn" id="go" disabled>GO UNDERCOVER</button></div>
+        <p class="credit">Developed by Elia Friberg</p>
       </main>`;
       const input = $('num'), btn = $('go');
       const value = () => Number(input.value);

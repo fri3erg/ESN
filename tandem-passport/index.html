@@ -8,11 +8,12 @@
   <meta name="description" content="Talk to new people, collect every sticker in your passport, enter the prize draw.">
   <meta name="theme-color" content="#ffd23f">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffd23f'/%3E%3Ccircle cx='50' cy='52' r='30' fill='%23ff5d73' stroke='%23fff' stroke-width='7'/%3E%3Ctext x='50' y='64' font-size='34' text-anchor='middle' font-family='Arial' font-weight='900' fill='%23fff'%3E%E2%9C%93%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="esn/esn.css">
   <style>
     :root {
       --sun: #ffd23f; --sun-dark: #e0b11c; --cream: #fff6d6; --edge: #c9a227; --ink: #2b1d0e;
-      --pink: #ff5d73; --pink-dark: #c23347; --purple: #7b4fd6; --purple-dark: #4f2c9e;
-      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --pink: var(--esn-magenta); --pink-dark: #9c005d; --purple: var(--esn-blue); --purple-dark: #1c1f63;
+      --sans: var(--font-body);
       --mono: ui-monospace, "SF Mono", Consolas, monospace;
       --hand: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
       color-scheme: light;
@@ -98,7 +99,7 @@
     .field { display: grid; gap: 3px; }
     .field span { font: 800 11px var(--mono); letter-spacing: .16em; opacity: .7; }
     .field input { font: 21px var(--hand); color: var(--ink); background: #fff; border: 2.5px solid var(--ink); padding: 7px 10px; border-radius: 12px; width: 100%; }
-    .field input:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 3px rgba(255, 93, 115, .25); }
+    .field input:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 3px rgba(236, 0, 140, .25); }
     .mission .actions { margin-top: auto; padding-top: 6px; }
     /* the card fills the space down to the button; its content sits in the middle, the number stays on top */
     .mission .qcard { flex: 1; gap: 14px; align-items: center; text-align: center; }
@@ -123,7 +124,7 @@
 
     /* complete: drifting background + light sweeping the card, so a screenshot looks obviously dead.
        A determined cheater can still fake it; the stakes are a ticket in the draw. */
-    body.end { background: linear-gradient(120deg, #4f2c9e, #7b4fd6, #ff5d73, #4f2c9e); background-size: 300% 300%; animation: drift 6s linear infinite alternate; }
+    body.end { background: linear-gradient(120deg, #1c1f63, #2e3192, #ec008c, #1c1f63); background-size: 300% 300%; animation: drift 6s linear infinite alternate; }
     @keyframes drift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
     .done { padding: 0 14px calc(18px + env(safe-area-inset-bottom)); gap: 12px; color: #fff; }
     .done .bar { padding: 10px 0; }
@@ -181,6 +182,11 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+    .cover h1, .pagehead h2, .qcard h2, .fx h2, .ach h1, .sheet h2, .btn { font-family: var(--font-title); letter-spacing: 0; }
+    .cover h1 { line-height: 1.08; }
+    .esnhead .kick { padding-top: 10px; }
+    .credit { margin-top: 0; opacity: .6; }
+    @media (max-height: 700px) { .cover { gap: 8px; padding-bottom: 10px; } .cover h1 { font-size: 42px; margin-top: -2px; } .rules { gap: 7px; } .rules li { padding: 7px 12px; } .rules b.n { width: 32px; height: 32px; } .cover .btn { min-height: 56px; } }
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -242,12 +248,13 @@
       const deco = MISSIONS.slice(0, 5).map((m, i) =>
         `<div class="stamp" style="--c:${m.ink};--r:${TILT[i]}deg;left:${4 + i * 19}%;top:${i % 2 ? 14 : 0}px"><i>${m.emoji}</i></div>`).join('');
       app.innerHTML = `<main class="screen cover">
-        <p class="kick">ESN BOLOGNA · TANDEM NIGHT</p>
+        <div class="esnhead"><img class="esnlogo" src="esn/logo.svg" width="144" height="80" alt="ESN Bologna"><p class="kick">TANDEM NIGHT</p></div>
         <h1>TANDEM<br><span>PASSPORT</span> ✈️</h1>
         <div class="deco" aria-hidden="true">${deco}</div>
         ${RULES}
         <label class="field"><span>YOUR NAME (FOR THE PRIZE DRAW)</span><input id="name" maxlength="${P.NAME_MAX}" autocomplete="name" enterkeyhint="go" value="${esc(state.name)}"></label>
         <button class="btn" id="open">OPEN MY PASSPORT ▶</button>
+        <p class="credit">Developed by Elia Friberg</p>
       </main>`;
       const input = $('name'), btn = $('open');
       const sync = () => { btn.disabled = !input.value.trim(); };

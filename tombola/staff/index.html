@@ -7,13 +7,14 @@
   <meta name="theme-color" content="#f6ecd6">
   <title>Tombola staff · ESN Bologna</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="esn/esn.css">
   <link rel="stylesheet" href="style.css">
   <style>
     .stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px 0; }
-    .ball { width: min(80vw, 330px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; position: relative;
+    .ball { width: min(70vw, 280px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; position: relative;
       background: radial-gradient(circle at 34% 28%, #fff 0 12%, var(--paper) 40%, #ead9b6 100%); border: 6px solid var(--red);
       box-shadow: inset -14px -18px 0 rgba(58,29,16,.08), 0 10px 0 var(--line); }
-    .ball b { font-size: min(40vw, 168px); font-weight: 900; color: var(--red); letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .ball b { font-size: min(35vw, 144px); font-weight: 900; color: var(--red); letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
     .ball b.wait { color: var(--line); }
     .ball.roll { animation: roll .26s linear infinite; }
     .ball.roll b { filter: blur(1px); opacity: .8; }
@@ -40,7 +41,8 @@
     .box .count { margin: 4px 0 0; font-size: 15px; font-weight: 700; color: var(--mute); }
 
     @media (max-height: 700px) {
-      .ball { width: min(62vw, 240px); }
+      .ball { width: min(54vw, 210px); }
+      .stage { padding: 0; } .esnlogo { --logo-w: 110px; }
       .ball b { font-size: min(30vw, 120px); }
       .words { font-size: 20px; margin-top: 12px; line-height: 1.3; }
       .smorfia { font-size: 16px; margin-top: 6px; }
@@ -101,14 +103,14 @@ function render() {
   const prev = s.drawn.slice(-6, -1).reverse();
   const done = !S.remaining(s).length;
   app.innerHTML = `<main class="screen">
-    <div class="top"><span>ESN · TOMBOLA · STAFF</span><span class="right">${lang}</span></div>
+    <div class="top"><img class="esnlogo" src="esn/logo.svg" width="144" height="80" alt="ESN Bologna"><span class="right">${lang}</span></div>
     ${stage(t)}
     <div class="last">${prev.length ? `<small>${t.before}</small>${prev.map(n => `<span>${n}</span>`).join('')}` : ''}</div>
     <div class="stack">
       <button class="btn" data-act="draw" ${done ? 'disabled' : ''}>${done ? t.allOut : t.draw}</button>
       <button class="btn white" data-act="board">${t.board} · ${s.drawn.length}</button>
       <div class="tools"><button class="link" data-act="undo" ${s.drawn.length ? '' : 'disabled'}>${t.undo}</button><button class="link" data-act="new">${t.newGame}</button></div>
-    </div></main>${overlayHtml(t)}`;
+    </div><p class="credit">Developed by Elia Friberg</p></main>${overlayHtml(t)}`;
 }
 
 function overlayHtml(t) {
