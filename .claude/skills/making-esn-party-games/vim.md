@@ -5,6 +5,13 @@ Condensed from the international VIM, **2023 edition**: https://issuu.com/esnint
 `https://image.isu.pub/231105112218-fa19194278b14bbd8e49160d4674b882/jpg/page_<1-33>.jpg`). Supplied by the organiser in
 December 2026. No separate ESN Italia manual was found; if the organiser supplies one, it wins: update this file.
 
+## How strict to be
+
+The organiser wants the games *close to* VIM compliant, since they stay live, not policed line by line (December 2026).
+- **Titles, award names, headings, posters and page names**: avoid the obvious conflicts (drinking, drunkenness, nudity...). Propose another name.
+- **Content inside a game** (sentences, missions, words): a light joke is fine. Mention only what is clearly over the line, once.
+- **Logo, colours, credit**: always right, they cost nothing. A game that is *about* drinking gets no ESN logo, name or strip (`limoncello/`).
+
 ## Required
 
 **Content.** Strictly forbidden in anything made in ESN: nudity, drunkenness, vandalism, racism, any sign of intolerance.
