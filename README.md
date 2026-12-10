@@ -24,7 +24,8 @@ Each project lives in its own folder and is deployed separately on Vercel.
 ## ESN look
 
 Every game except the letter follows the [ESN Visual Identity Manual 2023](https://issuu.com/esnint/docs/visual_identity_manual_-_2023):
-each has an `esn/` folder with the official ESN Bologna logo, the fonts and the ESN colours. Those are copies: the originals
+each has an `esn/` folder with the official ESN Bologna logo, the fonts and the ESN colours. `limoncello/` has no logo on purpose: the manual
+doesn't allow ESN material that encourages drinking. Those are copies: the originals
 are in [`.claude/skills/making-esn-party-games/assets/`](.claude/skills/making-esn-party-games/assets/), with the rules in
 [`vim.md`](.claude/skills/making-esn-party-games/vim.md). Edit there, then run `scripts/add-brand.mjs` for each game.
 

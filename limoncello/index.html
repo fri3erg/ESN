@@ -123,7 +123,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch
 let editing = !s.name, sending = false, error = '';
 
 function top() {
-  return `<div class="top">${editing ? '<img class="esnlogo" src="esn/logo.svg" width="144" height="80" alt="ESN Bologna">' : '<span>ESN BOLOGNA · 🍋</span>'}<button class="pill" data-act="mute" aria-label="Sound">${s.muted ? '🔇' : '🔊'}</button></div>`;
+  return `<div class="top"><span>ESN BOLOGNA · 🍋</span><button class="pill" data-act="mute" aria-label="Sound">${s.muted ? '🔇' : '🔊'}</button></div>`;
 }
 
 function render() {
