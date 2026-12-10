@@ -27,13 +27,17 @@ of people having fun together, without excess.
   used alone. The version without descriptor is for print only, when the descriptor would be illegible.
 - Full colour preferred; otherwise all in one ESN colour, black or white. Don't mix variants.
 - No stretching, rotating, cropping, outlines, shadows, glows, gradients, 3D or added elements.
-- Safe zone: nothing closer than the distance between the star and the "E", page edges included. Around the star alone
-  the zone is a circle (star in a square, square in a circle).
+- Safe zone (p. 13): nothing closer than the gap between the star and the "E", page edges included, and more is better
+  ("let it breathe"). In our files that gap is 5.5 of the 144 units of width, and the artboard already leaves 8 (5.9 at the
+  bottom): if nothing overlaps the `<img>` box, the rule holds. Around the star alone the zone is a circle (star in a
+  square, square in a circle).
 - Every part legible against the background. On a busy or clashing background use the white or black version.
 - One logo **or** one star per screen or poster. The star is never decoration, a pattern, a letter or a bullet.
 - Animated: show it unaltered at the end for at least 1 second. Simplest: don't animate it.
 
-**Colours** (never altered)
+**Colours** (never altered). On a screen, and in any RGB file, always the exact HEX below, `rgba()` tints included
+(`rgba(122, 193, 67, .5)`). The logo files ESN gives us are print versions whose colours shift on a screen; the ones in
+`assets/logos` are already corrected to these values. Do the same with any new official file.
 
 | | HEX (screen) | CMYK (print) |
 |---|---|---|

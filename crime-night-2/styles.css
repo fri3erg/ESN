@@ -175,7 +175,7 @@ input:focus { outline: 3px solid var(--red); outline-offset: 1px; }
 .identify form { display: grid; gap: 12px; margin-top: 14px; }
 .identify h2 { font-size: 20px; }
 .tagline { font-size: 15px; margin: 6px 0 16px; }
-.credit { text-align: right; font: 10px/1 var(--font-body); color: #fff; opacity: .45; margin: 16px 0 0; }
+body[data-view="rules"] .credit { bottom: calc(86px + env(safe-area-inset-bottom)); } /* above the fixed tabs */
 /* official logo under the folder, above the film grain so nothing alters it; no colour strip in the black & white noir look */
 .esnlogo.mid { position: relative; z-index: 51; margin-top: 26px; --logo-w: 160px; }
 html::before { display: none; }
@@ -398,4 +398,4 @@ html::before { display: none; }
 .edition { display: inline-block; margin: 6px 0 0; padding: 1px 8px; border: 2px solid var(--red); color: var(--red);
   font: 15px var(--type); letter-spacing: .14em; transform: rotate(-2deg); }
 
-@media (max-height: 700px) { .esnlogo.mid { margin-top: 10px; --logo-w: 130px; } .credit { margin-top: 4px; } body[data-view="identify"] .app { padding-bottom: 12px; } }
+@media (max-height: 700px) { .esnlogo.mid { margin-top: 10px; --logo-w: 130px; } }

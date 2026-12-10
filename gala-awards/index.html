@@ -88,6 +88,7 @@
     .summary .w.skip { font: italic 13px var(--sans); color: rgba(243, 230, 196, .45); }
     .sealed .stage { font-size: 15px; }
     .btn.done { background: linear-gradient(180deg, #7be39a, #2f9a55); box-shadow: 0 6px 0 #1b5c30; color: #06210f; }
+    .esnlogo + .stat { margin-top: 8px; } /* air under the logo */
     .sealed .stat { animation: glow 2.6s ease-in-out infinite; }
     @keyframes glow { 50% { filter: drop-shadow(0 0 30px rgba(244, 215, 126, .9)); transform: translateY(-4px); } }
     .sealed h2 { margin: 6px 0 0; font: 400 clamp(40px, 12vw, 54px)/1 var(--serif); letter-spacing: .06em; color: #e9c873;
@@ -129,7 +130,7 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .spark { display: none; }
     }
-    @media (max-height: 700px) { .screen { padding-bottom: 10px; } .rules li { padding: 6px 10px; } .credit { margin-top: 12px; } .nudge { min-height: 18px; margin-top: 5px; } }
+    @media (max-height: 700px) { .screen { padding-bottom: 10px; } .rules li { padding: 6px 10px; } .nudge { min-height: 18px; margin-top: 5px; } }
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>

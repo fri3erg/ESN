@@ -18,5 +18,10 @@ html::before { content: ""; position: absolute; top: 0; left: 0; right: 0; heigh
 .esnlogo { display: block; flex: none; width: var(--logo-w); height: auto; margin-left: calc(var(--logo-w) * -.055); }
 .esnlogo.mid { margin-left: auto; margin-right: auto; }
 .esnhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-.credit { margin: 12px 0 0; text-align: right; font: 400 10px/1 var(--font-body); letter-spacing: .04em; color: inherit; opacity: .45; }
-@media (max-height: 700px) { :root { --logo-w: 120px; } .credit { margin-top: 10px; } }
+/* Bottom right corner of the page itself, not of the content block: on short pages it must not float mid-screen. Absolute,
+   not fixed, so on long pages it sits at the very end; the padding keeps the last button clear of it. */
+body { position: relative; }
+.credit { position: absolute; right: 14px; bottom: calc(7px + env(safe-area-inset-bottom)); margin: 0; pointer-events: none;
+  font: 400 10px/1 var(--font-body); letter-spacing: .04em; color: inherit; opacity: .45; }
+.screen:has(.credit) { padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
+@media (max-height: 700px) { :root { --logo-w: 120px; } }
