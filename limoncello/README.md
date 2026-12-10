@@ -5,7 +5,7 @@ a Telegram message to the organiser ("🍋 Giulia needs more limoncello! (3rd ti
 glug-glug-ding, and flashes "ON ITS WAY!" with lemons raining down. After each tap the button rests for 20 seconds
 (a ring counts down), so one happy thumb can't flood the chat.
 
-Live at https://esn-limoncello.vercel.app (not deployed yet).
+Live at https://esn-limoncello.vercel.app.
 
 - The name and the count stay on the phone (localStorage). "Not Giulia? Change name" under the button.
 - 🔊 / 🔇 at the top turns the sound off. Add `?reset=1` to the URL to start over.

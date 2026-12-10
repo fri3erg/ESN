@@ -4,7 +4,7 @@ Oscars-style vote for the ESN Bologna gala. Guests scan the QR, type their name 
 awards write who should win (name **and** surname) or skip it. One tap sends the ballot to the organiser's Telegram;
 each phone votes once. At the end an agent counts the Telegram messages and the winners are called on stage.
 
-Live: https://esn-gala-awards.vercel.app (not deployed yet)
+Live: https://esn-gala-awards.vercel.app
 
 - Design decisions: [docs/specs/2026-12-09-gala-awards-design.md](docs/specs/2026-12-09-gala-awards-design.md)
 - Theme mockups (we picked A, Red carpet): [docs/mockups/gala-awards-themes.html](docs/mockups/gala-awards-themes.html)
