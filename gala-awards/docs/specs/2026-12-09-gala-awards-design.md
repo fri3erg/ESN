@@ -1,5 +1,7 @@
 # Gala Awards: design
 
+**Date change:** the awards were not given at the gala (10 December 2026). They moved to the tandem night of 12 January 2027.
+
 Oscars-style vote for the ESN Bologna gala. Six awards with real statuettes; guests vote from their phone, each ballot
 goes to the organiser's Telegram, an agent counts them (docs/counting-agent.md) and the winners are called on stage.
 
