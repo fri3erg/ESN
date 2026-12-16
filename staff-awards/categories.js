@@ -14,7 +14,7 @@ export const CATEGORIES = [
   { name: 'Miglior playboy', emoji: '😏' },
   { name: 'Miglior playgirl', emoji: '💋' },
   { name: 'Miglior makeup', emoji: '💄' },
-  { name: 'Miglior regalo del Secret Santa', emoji: '🎁' },
+  { name: 'Miglior Secret Santa', emoji: '🎁' },
   { name: 'Re/Regina della pista', emoji: '💃' },
   { name: 'Ultimo/a ad andare a casa', emoji: '🌙' },
   { name: 'Più fotogenico/a', emoji: '📸' },
