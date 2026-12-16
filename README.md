@@ -13,6 +13,7 @@ Each project lives in its own folder and is deployed separately on Vercel.
 | [`crime-night-2/`](crime-night-2/) | ESN Mystery Night · Second Edition: same detective game for the International Dinner, new suspects and cases | Live: https://esn-zdaura-detective-night.vercel.app |
 | [`filo-invisibile/`](filo-invisibile/) | Il filo invisibile: meet three people, find one specific thing in common with each, three knots for a prize (IT/EN) | https://esn-filo-invisibile.vercel.app |
 | [`gala-awards/`](gala-awards/) | The Gala Awards: Oscars-style vote, name and surname for six awards, one ballot per phone sent to Telegram; an agent counts them with [docs/counting-agent.md](gala-awards/docs/counting-agent.md) | https://esn-gala-awards.vercel.app |
+| [`staff-awards/`](staff-awards/) | Staff Awards: copy of the gala vote, in Italian, with 11 joke awards for the staff Christmas dinner | https://esn-staff-awards.vercel.app |
 | [`limoncello/`](limoncello/) | Need more limoncello: type your name, tap a giant yellow button, a Telegram message tells the organiser you need more limoncello (sound, flash, raining lemons) | https://esn-limoncello.vercel.app |
 | [`never-have-i-ever/`](never-have-i-ever/) | Never Have I Ever: the same sentence on every phone, a new one every 2 minutes for everyone at once; tap I HAVE and your screen turns green | https://esn-never-have-i-ever.vercel.app |
 | [`side-quest/`](side-quest/) | Side Quest: one random social challenge per person, proof shown to a volunteer for a prize | Live: https://esn-side-quest.vercel.app |
