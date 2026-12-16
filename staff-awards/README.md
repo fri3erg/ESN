@@ -1,7 +1,7 @@
 # Staff Awards 🏆
 
 A copy of [gala-awards](../gala-awards/) for the ESN Bologna staff Christmas dinner (16 December 2026): the same vote,
-in Italian, with the 11 joke awards chosen in the "Team building" group. No prizes, just the names called out.
+in Italian, with the 16 joke awards chosen in the "Team building" group. No prizes, just the names called out.
 
 Live: https://esn-staff-awards.vercel.app (once the Vercel project exists, see Deploy)
 
