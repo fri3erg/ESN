@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import * as A from '../awards.js';
 import { CATEGORIES } from '../categories.js';
 
-test('sixteen categories with a name and an emoji, all different', () => {
-  assert.equal(CATEGORIES.length, 16);
+test('eighteen categories with a name and an emoji, all different', () => {
+  assert.equal(CATEGORIES.length, 18);
   for (const c of CATEGORIES) { assert.ok(c.name.trim()); assert.ok(c.emoji); }
-  assert.equal(new Set(CATEGORIES.map(c => c.name.toLowerCase())).size, 16);
+  assert.equal(new Set(CATEGORIES.map(c => c.name.toLowerCase())).size, 18);
 });
 
 test('names are trimmed, squashed and cut; junk is empty', () => {
@@ -35,28 +35,28 @@ test('a ballot id is 8 hex characters', () => {
 
 test('the Telegram message: one line per category, skipped ones marked, fixed format for the counting agent', () => {
   const votes = CATEGORIES.map(() => '');
-  votes[0] = 'Marco Rossi'; votes[2] = 'Giulia Bianchi'; votes[15] = 'Ana Pérez';
+  votes[0] = 'Marco Rossi'; votes[2] = 'Giulia Bianchi'; votes[17] = 'Ana Pérez';
   const lines = A.message({ voter: 'Sara Rossi', id: 'a1b2c3d4', votes }, '22:41').split('\n');
   assert.deepEqual(lines.slice(0, 7), ['🏆 STAFF AWARDS BALLOT', 'Voter: Sara Rossi', 'Ballot: a1b2c3d4', 'Sent: 22:41',
     '1. Miglior outfit: Marco Rossi', '2. Più elegante: (skipped)', '3. Più ubriaco/a: Giulia Bianchi']);
-  assert.equal(lines.length, 4 + 16);
-  assert.equal(lines.at(-1), '16. Più fotogenico/a: Ana Pérez');
+  assert.equal(lines.length, 4 + 18);
+  assert.equal(lines.at(-1), '18. Miglior fotografo/a: Ana Pérez');
 });
 
 test('a ballot is checked and cleaned before sending', () => {
-  const ok = { voter: ' Sofia  Lindqvist ', id: 'a1b2c3d4', votes: ['Marco Rossi', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''] };
-  assert.deepEqual(A.checkBallot(ok), { voter: 'Sofia Lindqvist', id: 'a1b2c3d4', votes: ['Marco Rossi', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''] });
+  const ok = { voter: ' Sofia  Lindqvist ', id: 'a1b2c3d4', votes: ['Marco Rossi', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''] };
+  assert.deepEqual(A.checkBallot(ok), { voter: 'Sofia Lindqvist', id: 'a1b2c3d4', votes: ['Marco Rossi', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''] });
   assert.equal(A.checkBallot({ ...ok, voter: '  ' }), null, 'no voter name');
-  assert.equal(A.checkBallot({ ...ok, votes: ['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''] }), null, 'everything skipped');
+  assert.equal(A.checkBallot({ ...ok, votes: ['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''] }), null, 'everything skipped');
   assert.equal(A.checkBallot({ ...ok, votes: ['Marco Rossi'] }), null, 'wrong number of categories');
   assert.equal(A.checkBallot({ ...ok, votes: 'Marco Rossi' }), null);
   assert.equal(A.checkBallot({ ...ok, id: 'nope' }), null);
   assert.equal(A.checkBallot(null), null);
-  assert.equal(A.checkBallot({ ...ok, votes: [42, '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''] }), null, 'only text counts, and nothing is left');
+  assert.equal(A.checkBallot({ ...ok, votes: [42, '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''] }), null, 'only text counts, and nothing is left');
 });
 
 test('a nominee called "(skipped)" cannot fake a skipped line', () => {
-  const b = A.checkBallot({ voter: 'Sofia Lindqvist', id: 'a1b2c3d4', votes: ['(skipped)', 'Marco Rossi', '', '', '', '', '', '', '', '', '', '', '', '', '', ''] });
+  const b = A.checkBallot({ voter: 'Sofia Lindqvist', id: 'a1b2c3d4', votes: ['(skipped)', 'Marco Rossi', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''] });
   assert.equal(b.votes[0], 'skipped');
 });
 
@@ -67,7 +67,7 @@ test('saved state: a fresh one is valid, broken or outdated ones are not', () =>
   assert.equal(A.isState({ ...s, step: 'review' }), true);
   assert.equal(A.isState({ ...s, step: 'sent', sentAt: '22:41' }), true);
   assert.equal(A.isState({ ...s, step: 'sent' }), false);
-  assert.equal(A.isState({ ...s, step: 16 }), false);
+  assert.equal(A.isState({ ...s, step: 18 }), false);
   assert.equal(A.isState({ ...s, votes: ['', ''] }), false);
   assert.equal(A.isState({ ...s, v: 0 }), false);
   assert.equal(A.isState({ ...s, id: 'x' }), false);

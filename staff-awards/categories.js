@@ -1,5 +1,5 @@
 // The award categories, in the order they are voted. This is the only file to edit:
-// change the names (and emoji) here, keep it to what fits on one or two lines on a phone.
+// change the names (and emoji) here, and once the page is live add new ones only at the end, keep it to what fits on one or two lines on a phone.
 // From the "Team building" group, 15-16 December 2026 (Sara's list + Benedetta's additions + five more the user picked).
 export const CATEGORIES = [
   { name: 'Miglior outfit', emoji: '👗' },
@@ -18,4 +18,6 @@ export const CATEGORIES = [
   { name: 'Re/Regina della pista', emoji: '💃' },
   { name: 'Ultimo/a ad andare a casa', emoji: '🌙' },
   { name: 'Più fotogenico/a', emoji: '📸' },
+  { name: 'Più ritardatario/a', emoji: '⏰' },
+  { name: 'Miglior fotografo/a', emoji: '📷' },
 ];

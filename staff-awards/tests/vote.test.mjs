@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import handler from '../api/vote.js';
 
-const ballot = { voter: 'Sofia Lindqvist', id: 'a1b2c3d4', votes: ['Marco Rossi', ...Array(15).fill('')], at: '2026-12-12T21:41:00Z' };
+const ballot = { voter: 'Sofia Lindqvist', id: 'a1b2c3d4', votes: ['Marco Rossi', ...Array(17).fill('')], at: '2026-12-12T21:41:00Z' };
 
 function call(body, { env = { TELEGRAM_BOT_TOKEN: 'tok', TELEGRAM_CHAT_ID: '7' }, ok = true, method = 'POST' } = {}) {
   const sent = [];
@@ -24,7 +24,7 @@ test('a ballot becomes one plain-text Telegram message', async () => {
 test('bad requests are refused, Telegram problems reported', async () => {
   assert.equal((await call(ballot, { method: 'GET' })).res.code, 405);
   assert.equal((await call({ ...ballot, voter: '' })).res.code, 400);
-  assert.equal((await call({ ...ballot, votes: Array(16).fill('') })).res.code, 400);
+  assert.equal((await call({ ...ballot, votes: Array(18).fill('') })).res.code, 400);
   assert.equal((await call(null)).res.code, 400);
   assert.equal((await call(ballot, { env: {} })).res.code, 500);
   assert.equal((await call(ballot, { ok: false })).res.code, 502);

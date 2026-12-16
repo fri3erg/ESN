@@ -168,7 +168,8 @@
     }
     const store = safeStorage();
     if (new URLSearchParams(location.search).has('reset')) { store.removeItem(A.KEY); history.replaceState(null, '', location.pathname); }
-    function load() { try { const s = JSON.parse(store.getItem(A.KEY)); return A.isState(s) ? s : null; } catch { return null; } }
+    // Awards added at the end while the page was live: older phones get empty votes for them instead of starting over.
+    function load() { try { const s = JSON.parse(store.getItem(A.KEY)); if (s && Array.isArray(s.votes) && s.votes.length < N) s.votes = [...s.votes, ...Array(N - s.votes.length).fill('')]; return A.isState(s) ? s : null; } catch { return null; } }
     let state = load() || A.freshState();
     const save = () => { try { store.setItem(A.KEY, JSON.stringify(state)); } catch {} };
     const go = step => { state = { ...state, step }; save(); render(true); };
