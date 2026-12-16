@@ -35,7 +35,7 @@ Sent: 22:41
 11. Miglior makeup: Ana Pérez
 ```
 
-- `Voter`: the name the guest typed for themselves (asked for name and surname, not always given).
+- `Voter`: the name the guest typed for themselves (only a name is asked for: on the staff page most people write just a first name, so rule 4 below matters most).
 - `Ballot`: a random 8-character id made once per phone. Same id = same phone.
 - `Sent`: Italian time (HH:MM). Also use the message's own Telegram timestamp: it is more precise and is the one to sort by.
 - Lines `1.`…`6.`: the award number, its name, and the nominee typed by the guest. `(skipped)` means no vote for that
