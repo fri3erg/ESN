@@ -11,14 +11,13 @@ test('every game has what the card shows', () => {
     assert.ok(g.name && g.emoji && g.what, g.name);
     assert.ok(COLOURS.includes(g.colour), `${g.name}: ${g.colour} is not an ESN colour`);
     assert.ok(g.prize === null || typeof g.prize === 'string', `${g.name}: prize is a sentence or null`);
-    assert.ok(g.links.length > 0, `${g.name}: no link`);
     assert.ok(!names.has(g.name), `${g.name} twice`);
     names.add(g.name);
   }
 });
 
 test('links go to the live esn-*.vercel.app sites, never a login-protected deploy URL', () => {
-  for (const g of GAMES) for (const l of g.links) {
+  for (const g of GAMES) for (const l of [{ url: g.url }, ...(g.staffLinks ?? [])]) {
     assert.match(l.url, /^https:\/\/esn-[a-z0-9-]+\.vercel\.app$/, `${g.name}: ${l.url}`);
   }
 });

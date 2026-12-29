@@ -20,8 +20,9 @@
       border-left: 8px solid var(--c); box-shadow: 0 3px 0 var(--line); }
     .card h2 { margin: 0; font: 900 21px/1.2 var(--font-body); }
     .what { margin: 4px 0 0; color: var(--mute); font-size: 14px; line-height: 1.4; }
-    .btns { display: flex; gap: 8px; margin-top: 12px; }
-    .play { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 900 15px/1 var(--font-body);
+    .head { display: flex; align-items: center; gap: 12px; }
+    .head > div { flex: 1; min-width: 0; }
+    .play { flex: none; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 900 15px/1 var(--font-body);
       color: var(--ink); background: var(--card); border: 2px solid var(--c); padding: 10px 18px 10px 14px; border-radius: 99px; }
     .play::before { content: ""; width: 0; height: 0; border-style: solid; border-width: 6px 0 6px 10px;
       border-color: transparent transparent transparent var(--c); }
@@ -43,9 +44,18 @@
     .prints a { text-decoration: none; font: 700 13px/1 var(--font-body); color: var(--esn-blue); background: var(--soft);
       padding: 8px 10px; border-radius: 9px; }
     .prints a:active { background: var(--line); }
+    .staff { margin-top: 10px; }
     .foot { margin: 22px 0 0; color: var(--mute); font-size: 13px; line-height: 1.45; }
     .foot a { color: var(--esn-blue); }
     @media (max-height: 700px) { h1 { font-size: 46px; } }
+    /* Desktop: two columns of cards, each column keeps its own heights so an open staff part moves only its own column */
+    @media (min-width: 900px) {
+      .screen { max-width: 1060px; padding: 36px 32px 40px; }
+      h1 { font-size: 72px; }
+      .sub { font-size: 17px; max-width: 640px; margin-bottom: 26px; }
+      #list { columns: 2; column-gap: 16px; }
+      .card { break-inside: avoid; margin-bottom: 16px; }
+    }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -66,14 +76,16 @@
     const note = (icon, text) => text ? `<p class="note"><span>${icon}</span><span>${esc(text)}</span></p>` : '';
     document.getElementById('list').innerHTML = GAMES.map(g => `
       <section class="card" style="--c: var(--esn-${esc(g.colour)})">
-        <h2>${esc(g.emoji)} ${esc(g.name)}</h2>
-        <p class="what">${esc(g.what)}</p>
-        <div class="btns">${g.links.map(l => a(l.url, 'play', l.label)).join('')}</div>
+        <div class="head">
+          <div><h2>${esc(g.emoji)} ${esc(g.name)}</h2><p class="what">${esc(g.what)}</p></div>
+          ${a(g.url, 'play', 'Play')}
+        </div>
         <details>
           <summary><span>For staff</span></summary>
           ${note('🎁', g.prize ?? 'No prize: just play.')}
           ${note('🧰', g.prep)}
           ${g.telegram ? note('📨', 'Sends messages to the organisers’ Telegram chat.') : ''}
+          ${g.staffLinks ? `<div class="prints staff"><b>Staff</b>${g.staffLinks.map(l => a(l.url, '', l.label)).join('')}</div>` : ''}
           ${g.print.length ? `<div class="prints"><b>Print</b>${g.print.map(p => a(fileUrl(p.path), '', p.label)).join('')}</div>` : ''}
         </details>
       </section>`).join('');
