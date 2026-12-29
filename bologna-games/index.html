@@ -25,9 +25,9 @@
     .what { margin: 4px 0 0; color: var(--mute); font-size: 14px; line-height: 1.4; }
     .note { margin: 8px 0 0; font-size: 14px; line-height: 1.4; display: flex; gap: 6px; }
     .note span:first-child { flex: none; }
-    .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .play { display: inline-block; text-decoration: none; font: 900 15px/1 var(--font-body); color: #fff; background: var(--esn-blue);
-      padding: 12px 18px; border-radius: 12px; box-shadow: 0 5px 0 #1b1d63; transition: transform .08s, box-shadow .08s; }
+    .btns { display: flex; gap: 8px; margin-top: 14px; padding-bottom: 5px; }
+    .play { flex: 1; text-align: center; text-decoration: none; font: 900 16px/1 var(--font-body); color: #fff; background: var(--esn-blue);
+      padding: 14px 10px; border-radius: 12px; box-shadow: 0 5px 0 #1b1d63; transition: transform .08s, box-shadow .08s; }
     .play:active { transform: translateY(4px); box-shadow: 0 1px 0 #1b1d63; }
     .prints { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; align-items: center; }
     .prints b { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin-right: 2px; }
@@ -65,8 +65,8 @@
         ${note('🎁', g.prize ?? 'Nessun premio: si gioca e basta.')}
         ${note('🧰', g.prep)}
         ${g.telegram ? note('📨', 'Manda messaggi alla chat Telegram degli organizzatori.') : ''}
-        <div class="btns">${g.links.map(l => a(l.url, 'play', l.label)).join('')}</div>
         ${g.print.length ? `<div class="prints"><b>Stampa</b>${g.print.map(p => a(fileUrl(p.path), '', p.label)).join('')}</div>` : ''}
+        <div class="btns">${g.links.map(l => a(l.url, 'play', `${l.label} ↗`)).join('')}</div>
       </section>`).join('');
     const src = document.getElementById('src');
     src.href = `${REPO}/blob/main/bologna-games/games.js`; src.target = '_blank'; src.rel = 'noopener';
