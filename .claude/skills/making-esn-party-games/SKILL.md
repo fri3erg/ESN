@@ -35,7 +35,7 @@ Each event is one folder in this repo (`side-quest/`, `taboo/`, ...), deployed a
 5. **Headless walkthrough** with puppeteer-core on 390×844 and 360×640: every screen, reloads, the logo and credit visible and not overlapping anything, no sideways scroll, main screens fit without scrolling, no external requests, no JS errors. Look at the screenshots yourself.
 6. **Print material** (`<folder>/print/`, colour + B&W each): A4 poster with a big QR + 3 steps, and an A4 sheet of 20 cut-out QR cards (4×5, 35 mm QR, dashed cut lines, 8 mm margin). Decode every QR from the PNGs before committing.
 7. **README**: what it is, live URL, how to edit the content, print files, run/test/deploy.
-8. **Staff page**: add the game to `bologna-games/games.js` (link, print files, prize check, what to prepare), then `node --test` there: it fails if a print file is missing or not committed. A game about drinking stays out (the page carries the ESN logo).
+8. **Games page**: once the game is built and deployed, add it to `bologna-games/games.js` (https://esn-bologna-games.vercel.app, the public list of all the games, in English): name, emoji, ESN colour, one line on the game, the play link, and for the folded "For staff" part the prize check, what to prepare, Telegram and the print files. Then `node --test` there: it fails if a print file is missing or not committed. A game about drinking stays out (the page carries the ESN logo).
 
 ## Look and feel
 
